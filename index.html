@@ -833,7 +833,6 @@ h1, h2, h3, h4 { font-family: var(--head); margin: 0; color: #ffffff; letter-spa
         <a href="#disclaimer">Responsible Tech</a>
       </div>
       <div class="pub-cta">
-        <button class="button secondary small" id="navQrBtn">📱 QR Code</button>
         <button class="button ghost small" id="navSignInBtn">Sign In</button>
         <button class="button small" id="navRegisterBtn">Create Account →</button>
       </div>
@@ -1234,7 +1233,6 @@ h1, h2, h3, h4 { font-family: var(--head); margin: 0; color: #ffffff; letter-spa
         <span class="sim-pill">Simulated Data</span>
       </div>
       <div class="topbar-right">
-        <button class="button secondary small" id="topQrBtn">📱 QR</button>
         <button class="button secondary small" id="simEventBtn">+ Send Test Event</button>
         <button class="icon-btn" id="notifBell" aria-label="Notifications">
           🔔<i class="notif-unread-dot" id="unreadDot"></i>
@@ -2843,9 +2841,7 @@ h1, h2, h3, h4 { font-family: var(--head); margin: 0; color: #ffffff; letter-spa
       </div>`);
   }
 
-  // Topbar & QR actions
-  document.getElementById('navQrBtn').onclick = openQrModal;
-  document.getElementById('topQrBtn').onclick = openQrModal;
+  // Topbar actions
   document.getElementById('simEventBtn').onclick = () => sendTestEvent();
   document.getElementById('notifBell').onclick = () => go('notifications');
   document.getElementById('logoutBtn').onclick = logout;
