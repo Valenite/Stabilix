@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+neuro_stabilizer.db
+server.log
+*.bat
+neuro-stabilizer-qr.png
+neuro-stabilizer-qr.svg

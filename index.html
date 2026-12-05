@@ -1,0 +1,2925 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#060b13">
+<meta name="description" content="Neuro-Stabilizer — Beyond Tremors, Towards Triumph. Connected tremor monitoring and patient support platform.">
+<title>Neuro-Stabilizer — Connected Tremor Monitoring Platform</title>
+<link rel="icon" type="image/png" href="/assets/neuro-stabilizer-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-deep: #060b13;
+  --bg-dark: #0a101d;
+  --bg-card: #0f172a;
+  --bg-card-hover: #152238;
+  --bg-glass: rgba(15, 23, 42, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(0, 242, 254, 0.3);
+  --border-amber: rgba(245, 158, 11, 0.35);
+
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --text-highlight: #38bdf8;
+
+  --cyan: #00f2fe;
+  --teal: #14b8a6;
+  --teal-glow: rgba(20, 184, 166, 0.25);
+  --blue: #3b82f6;
+  --emerald: #10b981;
+  --emerald-glow: rgba(16, 185, 129, 0.25);
+  --amber: #f59e0b;
+  --amber-glow: rgba(245, 158, 11, 0.2);
+  --rose: #f43f5e;
+  --rose-glow: rgba(244, 63, 94, 0.25);
+  --violet: #8b5cf6;
+
+  --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --head: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 36px -4px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 25px rgba(0, 242, 254, 0.2);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg-deep); color: var(--text-main); }
+body {
+  margin: 0;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font: 14.5px/1.6 var(--sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4 { font-family: var(--head); margin: 0; color: #ffffff; letter-spacing: -0.02em; }
+.mono { font-family: var(--mono); }
+.overline { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--cyan); font-weight: 600; display: block; }
+.hidden { display: none !important; }
+
+/* ===== KEYFRAME ANIMATIONS ===== */
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.08); opacity: 0.3; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+@keyframes glow-bar {
+  0%, 100% { filter: drop-shadow(0 0 4px var(--cyan)); }
+  50% { filter: drop-shadow(0 0 10px var(--cyan)); }
+}
+@keyframes badge-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+@keyframes banner-pulse {
+  0%, 100% { border-color: rgba(245, 158, 11, 0.4); box-shadow: 0 0 15px rgba(245, 158, 11, 0.15); }
+  50% { border-color: rgba(245, 158, 11, 0.8); box-shadow: 0 0 25px rgba(245, 158, 11, 0.3); }
+}
+
+/* Scroll reveal helper */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.revealed { opacity: 1; transform: none; }
+
+/* ===== BUTTONS & INPUTS ===== */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(0, 242, 254, 0.4);
+  background: linear-gradient(135deg, #00f2fe 0%, #0d9488 100%);
+  color: #030712;
+  border-radius: var(--radius-sm);
+  padding: 10px 20px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 2px 12px rgba(0, 242, 254, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 242, 254, 0.45);
+  filter: brightness(1.06);
+}
+.button:active { transform: translateY(0); }
+.button.secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f1f5f9;
+  box-shadow: none;
+}
+.button.secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(0, 242, 254, 0.4);
+  color: var(--cyan);
+}
+.button.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+  box-shadow: none;
+}
+.button.ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  border-color: var(--border-subtle);
+}
+.button.danger {
+  background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+  border-color: rgba(244, 63, 94, 0.5);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(244, 63, 94, 0.3);
+}
+.button.small { padding: 6px 13px; font-size: 12px; }
+
+.input, .select {
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 23, 42, 0.7);
+  color: #ffffff;
+  border-radius: var(--radius-sm);
+  padding: 9px 13px;
+  font-size: 13.5px;
+  outline: none;
+  transition: all 0.18s ease;
+}
+.input:focus, .select:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.15);
+  background: rgba(15, 23, 42, 0.95);
+}
+
+/* ===== PUBLIC NAVIGATION ===== */
+.pub-nav {
+  position: sticky; top: 0; z-index: 50;
+  height: 72px;
+  background: rgba(6, 11, 19, 0.82);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex; align-items: center;
+  transition: background 0.3s, border-color 0.3s;
+}
+.pub-nav.scrolled {
+  background: rgba(6, 11, 19, 0.96);
+  border-bottom-color: rgba(0, 242, 254, 0.2);
+}
+.pub-nav-inner {
+  width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.pub-brand { display: flex; align-items: center; gap: 12px; }
+.pub-brand img { width: 36px; height: 36px; border-radius: 9px; object-fit: contain; background: rgba(0, 242, 254, 0.08); padding: 5px; border: 1px solid rgba(0, 242, 254, 0.25); }
+.pub-brand strong { font: 800 16px var(--head); color: #fff; letter-spacing: 0.03em; }
+.pub-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; color: #cbd5e1; }
+.pub-links a { transition: color 0.2s; position: relative; padding: 4px 0; }
+.pub-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+  background: var(--cyan); transition: width 0.2s ease; border-radius: 2px;
+}
+.pub-links a:hover { color: var(--cyan); }
+.pub-links a:hover::after { width: 100%; }
+.pub-cta { display: flex; align-items: center; gap: 12px; }
+
+/* ===== HERO SECTION ===== */
+.pub-hero {
+  position: relative;
+  min-height: 94vh;
+  padding: 80px 28px 90px;
+  background: radial-gradient(ellipse 90% 70% at 75% 15%, #0f2742 0%, #060b13 70%);
+  display: flex; align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.pub-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(0, 242, 254, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px; pointer-events: none;
+}
+.pub-hero-grid {
+  width: 100%; max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center;
+  position: relative; z-index: 2;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 6px 16px; border-radius: 999px;
+  background: rgba(0, 242, 254, 0.08); border: 1px solid rgba(0, 242, 254, 0.35);
+  color: var(--cyan); font: 600 11.5px var(--mono); letter-spacing: 0.08em;
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+}
+.hero-tag-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); animation: pulse-ring 2s infinite ease-in-out; }
+.pub-hero h1 {
+  font: 800 clamp(42px, 5.2vw, 68px)/1.06 var(--head);
+  letter-spacing: -0.04em; margin: 24px 0 20px;
+}
+.grad-text {
+  background: linear-gradient(90deg, #00f2fe 0%, #38bdf8 45%, #a78bfa 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.pub-hero p {
+  font-size: 17px; color: var(--text-muted); line-height: 1.7; max-width: 530px; margin: 0 0 34px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.hero-stats-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md); overflow: hidden; margin-top: 42px;
+  backdrop-filter: blur(12px);
+}
+.hero-stat-box {
+  background: rgba(10, 16, 29, 0.7); padding: 16px 20px; text-align: center;
+}
+.hero-stat-box strong { font: 700 22px var(--mono); color: var(--cyan); display: block; }
+.hero-stat-box span { font: 500 11px var(--mono); color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 3px; display: block; }
+
+/* Interactive Hero Visual Card */
+.hero-visual-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(145deg, #0a1322, #040810);
+  border: 1px solid rgba(0, 242, 254, 0.3);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 242, 254, 0.18);
+  overflow: hidden;
+  animation: float 6s ease-in-out infinite;
+}
+.hero-visual-card img { width: 100%; height: 420px; object-fit: cover; display: block; filter: contrast(1.05) saturate(1.1); }
+.hero-telemetry-overlay {
+  position: absolute; inset: auto 16px 16px 16px;
+  background: rgba(6, 11, 19, 0.92);
+  border: 1px solid rgba(0, 242, 254, 0.35);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  backdrop-filter: blur(16px);
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+.telemetry-cell span { font: 500 10px var(--mono); color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; display: block; }
+.telemetry-cell strong { font: 700 14px var(--mono); color: var(--cyan); display: block; margin-top: 3px; }
+
+/* ===== PUBLIC SECTIONS ===== */
+.pub-section { padding: 90px 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.pub-section.alt { background: var(--bg-dark); }
+.sec-container { max-width: 1280px; margin: 0 auto; }
+.sec-header { max-width: 740px; margin-bottom: 50px; }
+.sec-header h2 { font: 800 clamp(28px, 3.5vw, 42px)/1.15 var(--head); margin: 12px 0 14px; }
+.sec-header p { font-size: 16px; color: var(--text-muted); line-height: 1.7; margin: 0; }
+
+/* 5-Step Pipeline Strip */
+.pipeline-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.pipeline-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 22px 20px;
+  position: relative;
+  transition: all 0.25s ease;
+}
+.pipeline-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 242, 254, 0.4);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 242, 254, 0.15);
+}
+.pipeline-step-badge { font: 700 10.5px var(--mono); color: var(--cyan); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; display: block; }
+.pipeline-card h3 { font: 700 15px var(--head); margin-bottom: 8px; color: #fff; }
+.pipeline-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; margin: 0; }
+.pipeline-num { font: 800 36px/1 var(--mono); color: rgba(255, 255, 255, 0.04); position: absolute; right: 14px; top: 14px; pointer-events: none; }
+
+/* Hardware Specs Grid */
+.hw-showcase { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+.hw-cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.hw-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  transition: all 0.2s ease;
+}
+.hw-box:hover { border-color: rgba(0, 242, 254, 0.3); background: var(--bg-card-hover); }
+.hw-box span { font: 600 10.5px var(--mono); color: var(--cyan); display: block; }
+.hw-box strong { font: 700 15px var(--head); color: #fff; margin: 6px 0 6px; display: block; }
+.hw-box p { font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.5; }
+
+/* 3 Role Portals Cards */
+.role-showcase { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.portal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 32px 28px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative; overflow: hidden;
+}
+.portal-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 242, 254, 0.4);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 242, 254, 0.2);
+}
+.portal-icon {
+  width: 48px; height: 48px; border-radius: var(--radius-md);
+  background: rgba(0, 242, 254, 0.1); border: 1px solid rgba(0, 242, 254, 0.3);
+  display: grid; place-items: center; font-size: 22px; color: var(--cyan);
+}
+.portal-card h3 { font: 700 20px var(--head); margin: 14px 0 10px; color: #fff; }
+.portal-card p { font-size: 14px; color: var(--text-muted); line-height: 1.65; margin: 0; }
+
+/* Disclaimer Banner */
+.disclaimer-banner {
+  background: rgba(245, 158, 11, 0.06);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  display: flex; gap: 22px; align-items: flex-start;
+}
+.disclaimer-icon { font-size: 28px; line-height: 1; flex-shrink: 0; }
+.disclaimer-banner h3 { font: 700 17px var(--head); color: #fbbf24; margin-bottom: 8px; }
+.disclaimer-banner p { font-size: 14px; color: #cbd5e1; line-height: 1.65; margin: 0; }
+
+/* Footer */
+.pub-footer {
+  background: #03060b; color: var(--text-dim); padding: 48px 28px; font-size: 13.5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.pub-footer-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.pub-footer strong { color: #fff; font: 700 15px var(--head); }
+
+/* ===== AUTH MODES (LOGIN / REGISTER) ===== */
+.auth-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse 90% 70% at 75% 10%, #0d2139 0%, #060b13 70%);
+  display: grid; place-items: center; padding: 32px 20px;
+  position: relative; overflow: hidden;
+}
+.auth-page::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(0, 242, 254, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px; pointer-events: none;
+}
+.auth-card {
+  width: min(500px, 100%);
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  border-radius: var(--radius-xl);
+  padding: 38px 40px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 242, 254, 0.15);
+  backdrop-filter: blur(20px);
+  position: relative; z-index: 2;
+}
+.auth-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm); padding: 4px; margin: 20px 0 24px;
+}
+.auth-tab {
+  background: transparent; border: 0; color: var(--text-muted);
+  padding: 9px; font: 600 13px var(--sans); border-radius: 6px;
+  transition: all 0.18s ease; text-align: center;
+}
+.auth-tab.active {
+  background: rgba(0, 242, 254, 0.15); color: #fff;
+  border: 1px solid rgba(0, 242, 254, 0.3); font-weight: 700;
+}
+.auth-card h1 { font: 800 24px var(--head); margin-top: 10px; }
+.auth-card > p { color: var(--text-muted); font-size: 13.5px; margin: 6px 0 20px; line-height: 1.6; }
+.form-row { margin-bottom: 16px; }
+.form-row label {
+  display: block; font: 600 11px var(--mono); text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 6px;
+}
+.form-row input, .form-row select {
+  width: 100%; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+  padding: 11px 14px; font-size: 14px; color: #fff;
+  background: rgba(6, 11, 19, 0.7); outline: none; transition: 0.18s;
+}
+.form-row input:focus, .form-row select:focus {
+  border-color: var(--cyan); background: rgba(6, 11, 19, 0.95);
+  box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.15);
+}
+.form-error {
+  color: #fb7185; font: 500 12.5px var(--mono); margin-top: 8px;
+  padding: 8px 12px; background: rgba(244, 63, 94, 0.1);
+  border: 1px solid rgba(244, 63, 94, 0.3); border-radius: 6px; display: none;
+}
+
+/* ===== ADMIN PASSCODE BACKLINK (/admin) ===== */
+.admin-card {
+  width: min(720px, 100%);
+  background: rgba(10, 16, 29, 0.96);
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  border-radius: var(--radius-xl);
+  padding: 38px 40px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 35px rgba(0, 242, 254, 0.15);
+  backdrop-filter: blur(20px);
+}
+.passcode-input {
+  width: 100%; border: 2px solid rgba(0, 242, 254, 0.3); border-radius: var(--radius-md);
+  background: rgba(0, 242, 254, 0.05); color: #fff; font: 600 16px var(--mono);
+  padding: 13px 18px; letter-spacing: 0.1em; text-align: center; outline: none;
+}
+.passcode-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.2); }
+.cred-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.cred-card {
+  background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 8px;
+}
+.cred-card span { font: 600 10px var(--mono); color: var(--cyan); text-transform: uppercase; letter-spacing: 0.1em; }
+.cred-card strong { font: 600 13px var(--mono); color: #fff; word-break: break-all; }
+.cred-card small { font: 400 12px var(--mono); color: var(--text-dim); }
+
+/* ===== AUTHENTICATED APP SHELL ===== */
+.app { min-height: 100vh; display: flex; background: var(--bg-deep); }
+.sidebar {
+  position: fixed; inset: 0 auto 0 0; width: 270px;
+  background: linear-gradient(180deg, #0a111e 0%, #060b13 100%);
+  border-right: 1px solid var(--border-subtle);
+  z-index: 40; display: flex; flex-direction: column;
+  padding: 22px 16px 18px; overflow-y: auto;
+}
+.brand-box {
+  display: flex; align-items: center; gap: 12px; padding: 4px 10px; margin-bottom: 24px;
+}
+.brand-box img {
+  width: 38px; height: 38px; border-radius: 9px; object-fit: contain;
+  background: rgba(0, 242, 254, 0.1); border: 1px solid rgba(0, 242, 254, 0.3); padding: 5px;
+}
+.brand-box strong { font: 800 14px var(--head); color: #fff; letter-spacing: 0.04em; display: block; }
+.brand-box span { font: 600 9px var(--mono); color: var(--cyan); letter-spacing: 0.12em; display: block; margin-top: 2px; }
+
+.nav-title { font: 600 10px var(--mono); color: var(--text-dim); letter-spacing: 0.14em; padding: 0 12px; margin: 18px 0 8px; }
+.nav-menu { display: grid; gap: 4px; }
+.nav-btn {
+  width: 100%; border: 0; background: transparent; color: var(--text-muted);
+  text-align: left; padding: 10px 14px; border-radius: var(--radius-sm);
+  font: 500 13.5px var(--sans); display: flex; align-items: center; gap: 11px;
+  transition: all 0.18s ease; position: relative;
+}
+.nav-btn:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+.nav-btn.active {
+  color: #fff; font-weight: 700;
+  background: linear-gradient(90deg, rgba(0, 242, 254, 0.16) 0%, rgba(0, 242, 254, 0.03) 100%);
+}
+.nav-btn.active::before {
+  content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px;
+  border-radius: 0 3px 3px 0; background: var(--cyan); box-shadow: 0 0 10px var(--cyan);
+}
+.nav-icon { font-size: 14px; width: 18px; text-align: center; color: var(--cyan); }
+.nav-badge {
+  margin-left: auto; background: var(--cyan); color: #040810;
+  border-radius: 999px; padding: 2px 7px; font: 700 10px var(--mono);
+}
+
+.sidebar-bottom { margin-top: auto; border-top: 1px solid var(--border-subtle); padding-top: 14px; }
+.user-profile-strip {
+  display: flex; align-items: center; gap: 11px; padding: 12px 10px 6px;
+}
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), #0d9488);
+  color: #040810; font: 800 13px var(--head); display: grid; place-items: center;
+  flex-shrink: 0; box-shadow: 0 2px 8px rgba(0, 242, 254, 0.3);
+}
+.user-profile-strip strong { font-size: 13px; font-weight: 600; color: #fff; display: block; }
+.user-profile-strip small { font-size: 11px; color: var(--text-dim); display: block; text-transform: capitalize; }
+
+/* Main Workspace */
+.main {
+  margin-left: 270px; flex: 1; min-width: 0;
+  display: flex; flex-direction: column; min-height: 100vh;
+}
+.topbar {
+  height: 68px; background: rgba(10, 16, 29, 0.85);
+  backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-subtle);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px; position: sticky; top: 0; z-index: 30;
+}
+.topbar-left { display: flex; align-items: center; gap: 14px; }
+.crumb-badge { font: 600 11.5px var(--mono); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.live-pill {
+  display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px;
+  background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399; font: 600 11px var(--mono);
+}
+.live-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse-ring 2s infinite ease-in-out; }
+.sim-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
+  background: rgba(245, 158, 11, 0.1); border: 1px solid var(--border-amber);
+  color: #fbbf24; font: 600 11px var(--mono);
+}
+
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.icon-btn {
+  width: 38px; height: 38px; border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle);
+  color: var(--text-muted); display: grid; place-items: center; font-size: 16px;
+  position: relative; transition: all 0.18s ease;
+}
+.icon-btn:hover { background: rgba(255, 255, 255, 0.09); color: #fff; border-color: var(--cyan); }
+.notif-unread-dot {
+  position: absolute; right: 7px; top: 7px; width: 8px; height: 8px;
+  background: var(--cyan); border-radius: 50%; border: 2px solid #0a101d;
+  box-shadow: 0 0 6px var(--cyan);
+}
+
+.content { width: 100%; max-width: 1440px; margin: 0 auto; padding: 30px 32px 70px; }
+
+/* ===== DASHBOARD PANELS & CARDS ===== */
+.page-title-row {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 26px; gap: 20px; flex-wrap: wrap;
+}
+.page-title-row h1 { font: 800 30px/1.15 var(--head); letter-spacing: -0.03em; margin-bottom: 5px; }
+.page-title-row p { color: var(--text-muted); font-size: 14px; margin: 0; }
+
+.dash-grid { display: grid; gap: 22px; }
+.kpis-row { grid-template-columns: repeat(4, 1fr); }
+.split-row { grid-template-columns: 1.45fr 1fr; align-items: stretch; }
+.charts-2col { grid-template-columns: 1fr 1fr; }
+
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.panel:hover { border-color: rgba(255, 255, 255, 0.14); }
+.panel-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 24px; border-bottom: 1px solid var(--border-subtle);
+}
+.panel-head h2 { font: 700 16px var(--head); }
+.panel-head p { font-size: 12.5px; color: var(--text-dim); margin: 3px 0 0; }
+.panel-body { padding: 22px 24px; }
+
+/* KPI Card */
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 22px; position: relative; overflow: hidden;
+  transition: all 0.2s ease;
+}
+.kpi-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--teal));
+}
+.kpi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: rgba(0, 242, 254, 0.3); }
+.kpi-top { display: flex; align-items: center; justify-content: space-between; }
+.kpi-label { font: 600 11px var(--mono); color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+.kpi-icon-wrap {
+  width: 36px; height: 36px; border-radius: var(--radius-sm);
+  background: rgba(0, 242, 254, 0.08); border: 1px solid rgba(0, 242, 254, 0.25);
+  color: var(--cyan); display: grid; place-items: center; font-size: 16px;
+}
+.kpi-value { font: 800 30px/1.1 var(--head); color: #fff; margin: 14px 0 6px; letter-spacing: -0.02em; }
+.kpi-foot { font-size: 12px; color: var(--text-muted); }
+.kpi-foot.good { color: #34d399; font-weight: 600; }
+
+/* ===== BATTERY STATUS & CHARGE WIDGETS ===== */
+.battery-card {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(10, 16, 29, 0.95));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+}
+.battery-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.battery-header strong { font: 700 15px var(--head); color: #fff; }
+.battery-visual-row { display: flex; align-items: center; gap: 20px; }
+.battery-icon-cell {
+  position: relative; width: 68px; height: 34px;
+  border: 2.5px solid #94a3b8; border-radius: 7px;
+  padding: 3px; display: flex; align-items: center;
+}
+.battery-icon-cell::after {
+  content: ''; position: absolute; right: -7px; top: 9px; width: 4px; height: 12px;
+  background: #94a3b8; border-radius: 0 3px 3px 0;
+}
+.battery-icon-level {
+  height: 100%; border-radius: 3px; transition: width 0.4s ease, background 0.4s ease;
+}
+.battery-icon-level.optimal { background: linear-gradient(90deg, #10b981, #34d399); box-shadow: 0 0 10px rgba(16, 185, 129, 0.4); }
+.battery-icon-level.medium { background: linear-gradient(90deg, #f59e0b, #fbbf24); box-shadow: 0 0 10px rgba(245, 158, 11, 0.4); }
+.battery-icon-level.low { background: linear-gradient(90deg, #f43f5e, #fb7185); box-shadow: 0 0 12px rgba(244, 63, 94, 0.5); }
+.battery-pct-large { font: 800 32px/1 var(--head); color: #fff; letter-spacing: -0.02em; }
+.battery-subtext { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+
+/* Critical Low Battery Alert Banner */
+.battery-warning-banner {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 22px;
+  display: flex; align-items: center; gap: 16px;
+  animation: banner-pulse 3s infinite ease-in-out;
+}
+.battery-warning-banner.critical {
+  background: rgba(244, 63, 94, 0.14);
+  border-color: rgba(244, 63, 94, 0.6);
+}
+.battery-warning-icon { font-size: 26px; flex-shrink: 0; }
+.battery-warning-banner h3 { font: 700 15px var(--head); color: #fbbf24; margin: 0 0 3px; }
+.battery-warning-banner.critical h3 { color: #fb7185; }
+.battery-warning-banner p { font-size: 13px; color: #f1f5f9; margin: 0; line-height: 1.5; }
+
+/* ===== CHARTS & VISUALS ===== */
+.chart-box { height: 250px; position: relative; }
+.chart-box svg { width: 100%; height: 100%; overflow: visible; }
+.chart-grid-line { stroke: rgba(255, 255, 255, 0.07); stroke-dasharray: 3 4; }
+.chart-axis-text { fill: var(--text-dim); font: 10.5px var(--mono); }
+.chart-path-line { fill: none; stroke: var(--cyan); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.3)); }
+.chart-circle-point { fill: #0a111e; stroke: var(--cyan); stroke-width: 2.5; cursor: pointer; transition: r 0.18s, fill 0.18s; }
+.chart-circle-point:hover { r: 7; fill: var(--cyan); }
+.chart-tooltip-popup {
+  position: absolute; pointer-events: none;
+  background: rgba(15, 23, 42, 0.95); color: #fff;
+  border: 1px solid var(--border-glow); border-radius: var(--radius-sm);
+  padding: 8px 12px; font: 11.5px var(--mono); opacity: 0;
+  transform: translate(-50%, -125%); white-space: nowrap; z-index: 10;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.6); transition: opacity 0.15s ease;
+}
+
+/* Bar chart histogram */
+.hist-bar-chart {
+  height: 200px; padding: 16px 8px 0; display: flex; align-items: flex-end; gap: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.hist-bar {
+  flex: 1; min-width: 12px;
+  background: linear-gradient(180deg, var(--cyan) 0%, rgba(20, 184, 166, 0.6) 100%);
+  border-radius: 6px 6px 0 0; position: relative; cursor: pointer; transition: all 0.2s ease;
+}
+.hist-bar:hover { filter: brightness(1.2); transform: translateY(-4px); }
+.hist-bar::after {
+  content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%;
+  transform: translateX(-50%); font: 11px var(--mono); background: #0f172a; color: #fff;
+  padding: 4px 8px; border-radius: 5px; opacity: 0; pointer-events: none; white-space: nowrap;
+  border: 1px solid var(--border-subtle); z-index: 10;
+}
+.hist-bar:hover::after { opacity: 1; }
+.hist-labels { display: flex; justify-content: space-between; font: 11px var(--mono); color: var(--text-dim); margin-top: 10px; }
+
+/* ===== EVENT TABLES & LISTS ===== */
+.table-wrap { overflow-x: auto; }
+.styled-table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.styled-table th {
+  background: rgba(255, 255, 255, 0.02); color: var(--text-dim);
+  font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 14px 18px; border-bottom: 1px solid var(--border-subtle); text-align: left;
+}
+.styled-table td {
+  padding: 14px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 13.5px; color: var(--text-muted);
+}
+.styled-table tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+.styled-table td strong { color: #fff; }
+
+/* Event Row in Summary */
+.event-row-item {
+  display: grid; grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 14px; align-items: center; padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.event-row-item:last-child { border-bottom: 0; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
+.status-dot.unread { background: var(--amber); box-shadow: 0 0 8px rgba(245, 158, 11, 0.6); }
+
+/* Notice Card */
+.notice-card {
+  padding: 18px 20px; border-radius: var(--radius-md);
+  background: rgba(245, 158, 11, 0.06); border: 1px solid rgba(245, 158, 11, 0.3);
+  border-left: 4px solid var(--amber); margin-bottom: 14px;
+}
+.notice-card.read {
+  background: rgba(255, 255, 255, 0.02); border-color: var(--border-subtle);
+  border-left-color: var(--text-dim);
+}
+.notice-card.battery-type {
+  background: rgba(244, 63, 94, 0.08); border-color: rgba(244, 63, 94, 0.4);
+  border-left-color: var(--rose);
+}
+.notice-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.notice-head strong { font-size: 14.5px; color: #fff; }
+.notice-card p { font-size: 13px; color: var(--text-muted); margin: 0 0 12px; line-height: 1.6; }
+.notice-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Settings row — FIXED FOR NARROW OR WIDE SCREENS */
+.setting-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.setting-row:last-child { border-bottom: 0; }
+.setting-row-text { flex: 1; min-width: 0; }
+.setting-row-text strong { display: block; font-size: 14px; color: #fff; margin-bottom: 4px; line-height: 1.4; word-break: normal; }
+.setting-row-text p { font-size: 12.5px; color: var(--text-muted); margin: 0; line-height: 1.5; }
+
+/* Toggle */
+.toggle-switch {
+  appearance: none; width: 44px; height: 24px; background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px; position: relative; cursor: pointer; transition: 0.2s; flex-shrink: 0;
+}
+.toggle-switch::after {
+  content: ''; position: absolute; width: 18px; height: 18px; background: #fff;
+  border-radius: 50%; left: 3px; top: 3px; transition: left 0.2s ease;
+}
+.toggle-switch:checked { background: var(--cyan); }
+.toggle-switch:checked::after { left: 23px; }
+
+/* Pill status badges */
+.badge-pill {
+  display: inline-flex; align-items: center; gap: 6px; border-radius: 999px;
+  padding: 4px 10px; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: 0.06em;
+}
+.badge-pill.cyan { background: rgba(0, 242, 254, 0.1); color: var(--cyan); border: 1px solid rgba(0, 242, 254, 0.3); }
+.badge-pill.emerald { background: rgba(16, 185, 129, 0.1); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+.badge-pill.amber { background: rgba(245, 158, 11, 0.1); color: #fbbf24; border: 1px solid var(--border-amber); }
+.badge-pill.rose { background: rgba(244, 63, 94, 0.1); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3); }
+
+/* Toast & Modals */
+.toast-msg {
+  position: fixed; z-index: 100; bottom: 28px; right: 28px;
+  background: #0f172a; color: #fff; border: 1px solid rgba(0, 242, 254, 0.4);
+  border-left: 4px solid var(--cyan); border-radius: var(--radius-md);
+  padding: 14px 20px; font-size: 13.5px; box-shadow: 0 16px 40px rgba(0,0,0,0.7);
+  opacity: 0; transform: translateX(120%); transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+  pointer-events: none; max-width: 360px;
+}
+.toast-msg.show { opacity: 1; transform: none; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(3, 7, 18, 0.75);
+  backdrop-filter: blur(8px); z-index: 90; display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  width: min(620px, 100%); background: #0f172a; border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); overflow: hidden;
+}
+.modal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 24px; border-bottom: 1px solid var(--border-subtle);
+}
+.modal-body { padding: 24px; max-height: 80vh; overflow-y: auto; }
+
+/* Responsive adjustments */
+@media (max-width: 1100px) {
+  .sidebar { width: 230px; }
+  .main { margin-left: 230px; }
+  .kpis-row, .pipeline-grid, .role-showcase { grid-template-columns: repeat(2, 1fr); }
+  .split-row, .charts-2col, .pub-hero-grid, .hw-showcase { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .pub-links { display: none; }
+  .sidebar { transform: translateX(-100%); transition: transform 0.25s ease; width: 270px; }
+  .sidebar.open { transform: none; }
+  .main { margin-left: 0; }
+  .topbar { padding: 0 16px; }
+  .crumb-badge, .sim-pill, .live-pill { display: none; }
+  .content { padding: 20px 16px 50px; }
+  .kpis-row, .pipeline-grid, .role-showcase, .hw-cards-grid, .cred-cards-grid { grid-template-columns: 1fr; }
+  .hero-stats-strip { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========================================== -->
+<!-- 1. PUBLIC LANDING PAGE                     -->
+<!-- ========================================== -->
+<div id="publicShell">
+  <nav class="pub-nav" id="pubNav">
+    <div class="pub-nav-inner">
+      <a href="#landing" class="pub-brand">
+        <img src="/assets/neuro-stabilizer-mark.png" alt="Neuro-Stabilizer Mark">
+        <strong>NEURO-STABILIZER</strong>
+      </a>
+      <div class="pub-links">
+        <a href="#challenge">The Challenge</a>
+        <a href="#wearable">Wearable Concept</a>
+        <a href="#telemetry">Glove Telemetry</a>
+        <a href="#pipeline">Ecosystem</a>
+        <a href="#dashboards">Dashboards</a>
+        <a href="#disclaimer">Responsible Tech</a>
+      </div>
+      <div class="pub-cta">
+        <button class="button secondary small" id="navQrBtn">📱 QR Code</button>
+        <button class="button ghost small" id="navSignInBtn">Sign In</button>
+        <button class="button small" id="navRegisterBtn">Create Account →</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pub-hero" id="landing">
+    <div class="pub-hero-grid">
+      <div class="reveal">
+        <div class="hero-tag">
+          <span class="hero-tag-dot"></span>
+          <span>STUDENT WEARABLE TECHNOLOGY CONCEPT</span>
+        </div>
+        <h1>Beyond Tremors,<br><span class="grad-text">Towards Triumph.</span></h1>
+        <p>A connected monitoring and hand-assistance platform exploring real-time tremor detection (4–7 Hz), cloud telemetry, and collaborative care between patients, caregivers, and registered doctors.</p>
+        <div class="hero-actions">
+          <button class="button" id="heroRegisterBtn">Get Started / Create Account</button>
+          <button class="button secondary" id="heroSignInBtn">Sign In to Dashboard</button>
+        </div>
+        <div class="hero-stats-strip">
+          <div class="hero-stat-box">
+            <strong>4–7 Hz</strong>
+            <span>Experimental Band</span>
+          </div>
+          <div class="hero-stat-box">
+            <strong>5 Channels</strong>
+            <span>Finger Flex Sensors</span>
+          </div>
+          <div class="hero-stat-box">
+            <strong>Real-Time</strong>
+            <span>ESP32 Wi-Fi Telemetry</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.15s">
+        <div class="hero-visual-card">
+          <img src="/assets/wearable-glove-hero.jpg" alt="Neuro-Stabilizer Glove Concept">
+          <div class="hero-telemetry-overlay">
+            <div class="telemetry-cell">
+              <span>ESP32 State</span>
+              <strong>Online · 2.4GHz</strong>
+            </div>
+            <div class="telemetry-cell">
+              <span>Battery Status</span>
+              <strong style="color:#34d399">73% · Active</strong>
+            </div>
+            <div class="telemetry-cell">
+              <span>IMU Sampling</span>
+              <strong>MPU6050 6-Axis</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hardware Showcase -->
+  <section class="pub-section" id="wearable">
+    <div class="sec-container">
+      <div class="sec-header reveal">
+        <span class="overline">01 / HARDWARE ARCHITECTURE</span>
+        <h2>Precision sensing paired with mechanical tendon assistance.</h2>
+        <p>Neuro-Stabilizer combines continuous multi-axis motion tracking with finger flex sensors to explore mechanical assistance while preserving voluntary movement.</p>
+      </div>
+      <div class="hw-showcase">
+        <div class="hw-cards-grid reveal">
+          <div class="hw-box">
+            <span>MICROCONTROLLER</span>
+            <strong>ESP32 DevKit V1</strong>
+            <p>Dual-core processing, real-time frequency analysis, and secure Wi-Fi cloud transmission.</p>
+          </div>
+          <div class="hw-box">
+            <span>INERTIAL SENSING</span>
+            <strong>MPU6050 6-Axis</strong>
+            <p>Accurate accelerometer &amp; gyroscope tracking involuntary hand movements in the 4–7 Hz range.</p>
+          </div>
+          <div class="hw-box">
+            <span>FINGER TRACKING</span>
+            <strong>5x Flex Sensor Array</strong>
+            <p>Individual channel per finger to discern voluntary grip from involuntary oscillatory tremors.</p>
+          </div>
+          <div class="hw-box">
+            <span>ACTUATION &amp; POWER</span>
+            <strong>TB6612FNG + LiPo</strong>
+            <p>Dual N20 geared motors with tendon cables powered by an onboard rechargeable LiPo battery.</p>
+          </div>
+        </div>
+        <div class="reveal" style="transition-delay:0.15s">
+          <div style="border-radius:var(--radius-xl);overflow:hidden;border:1px solid rgba(0,242,254,0.25);box-shadow:var(--shadow-lg)">
+            <img src="/assets/hud-telemetry-ref.jpg" alt="Neuro-Stabilizer Telemetry Reference" style="width:100%;height:380px;object-fit:cover;display:block">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-Step Pipeline -->
+  <section class="pub-section alt" id="pipeline">
+    <div class="sec-container">
+      <div class="sec-header reveal">
+        <span class="overline">02 / CONNECTED ECOSYSTEM</span>
+        <h2>From ESP32 wearable sensor to clinician screen in milliseconds.</h2>
+        <p>Every possible tremor event is authenticated, stored in SQLite database, and pushed to authorized care members via Server-Sent Events (SSE).</p>
+      </div>
+      <div class="pipeline-grid">
+        <div class="pipeline-card reveal">
+          <span class="pipeline-num">01</span>
+          <span class="pipeline-step-badge">Phase 01</span>
+          <h3>Glove Sensor Array</h3>
+          <p>MPU6050 &amp; 5 flex sensors sample hand dynamics continuously at high frequency.</p>
+        </div>
+        <div class="pipeline-card reveal" style="transition-delay:0.08s">
+          <span class="pipeline-num">02</span>
+          <span class="pipeline-step-badge">Phase 02</span>
+          <h3>ESP32 Processing</h3>
+          <p>Firmware evaluates frequency peaks (4–7 Hz) and compiles structured event JSON.</p>
+        </div>
+        <div class="pipeline-card reveal" style="transition-delay:0.16s">
+          <span class="pipeline-num">03</span>
+          <span class="pipeline-step-badge">Phase 03</span>
+          <h3>Secure API</h3>
+          <p>Hardware authenticates via <code class="mono" style="color:var(--cyan)">X-Device-Key</code> at <code class="mono" style="font-size:11px">/api/device-events</code>.</p>
+        </div>
+        <div class="pipeline-card reveal" style="transition-delay:0.24s">
+          <span class="pipeline-num">04</span>
+          <span class="pipeline-step-badge">Phase 04</span>
+          <h3>Database &amp; Battery</h3>
+          <p>Records event history, battery percentage, audit logs, and notification queues.</p>
+        </div>
+        <div class="pipeline-card reveal" style="transition-delay:0.32s">
+          <span class="pipeline-num">05</span>
+          <span class="pipeline-step-badge">Phase 05</span>
+          <h3>Real-Time SSE</h3>
+          <p>Pushes instant alerts to Patient, Family Caregiver, and Doctor portals simultaneously.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Dedicated Portals -->
+  <section class="pub-section" id="dashboards">
+    <div class="sec-container">
+      <div class="sec-header reveal">
+        <span class="overline">03 / ROLE-BASED ACCESS CONTROL</span>
+        <h2>Three specialized dashboards, built for every member of the care circle.</h2>
+        <p>Whether you are a patient seeking clarity, a family member ensuring safety, or a doctor reviewing clinical trends.</p>
+      </div>
+      <div class="role-showcase">
+        <div class="portal-card reveal">
+          <div>
+            <div class="portal-icon">👤</div>
+            <span class="overline" style="margin:16px 0 6px">PORTAL 01</span>
+            <h3>Calm Patient Portal</h3>
+            <p>Designed for comfort and clarity. Displays device connection, glove battery status with charging alerts, today's summary, and your care circle.</p>
+          </div>
+          <button class="button secondary" data-role-select="patient">Sign In as Patient →</button>
+        </div>
+        <div class="portal-card reveal" style="transition-delay:0.12s">
+          <div>
+            <div class="portal-icon">🛡️</div>
+            <span class="overline" style="margin:16px 0 6px">PORTAL 02</span>
+            <h3>Family / Caregiver</h3>
+            <p>Live event notifications with instant acknowledgement, patient glove battery monitoring, 7-day frequency trends, and registered doctor contact.</p>
+          </div>
+          <button class="button secondary" data-role-select="family">Sign In as Caregiver →</button>
+        </div>
+        <div class="portal-card reveal" style="transition-delay:0.24s">
+          <div>
+            <div class="portal-icon">🩺</div>
+            <span class="overline" style="margin:16px 0 6px">PORTAL 03</span>
+            <h3>Registered Doctor</h3>
+            <p>Clinical-grade analytics: multi-patient directory, frequency distribution histograms, hourly activity profiles, doctor notes, and exportable reports.</p>
+          </div>
+          <button class="button secondary" data-role-select="doctor">Sign In as Doctor →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Responsible Technology Disclaimer -->
+  <section class="pub-section alt" id="disclaimer">
+    <div class="sec-container reveal">
+      <div class="disclaimer-banner">
+        <div class="disclaimer-icon">⚠️</div>
+        <div>
+          <h3>Responsible Technology &amp; Academic Prototype Notice</h3>
+          <p>Neuro-Stabilizer is an exploratory student engineering concept. It is <strong>NOT a clinically validated medical device</strong>, diagnostic instrument, or FDA-approved treatment. The 4–7 Hz tremor detection region is an experimental parameter. All demo event records in this prototype are synthetic, designed to demonstrate cloud connectivity and user interfaces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Public Footer -->
+  <footer class="pub-footer">
+    <div class="pub-footer-inner">
+      <div style="display:flex;align-items:center;gap:12px">
+        <img src="/assets/neuro-stabilizer-mark.png" alt="NS" style="width:30px;height:30px;object-fit:contain;opacity:0.7">
+        <div>
+          <strong>NEURO-STABILIZER</strong>
+          <div style="font-size:12px;color:var(--text-dim)">Beyond Tremors, Towards Triumph</div>
+        </div>
+      </div>
+      <div>Connected Tremor Monitoring Platform · Prototype Edition</div>
+      <div style="display:flex;gap:20px">
+        <a href="#wearable" style="color:var(--text-dim)">Hardware</a>
+        <a href="#pipeline" style="color:var(--text-dim)">Ecosystem</a>
+        <a href="#dashboards" style="color:var(--text-dim)">Dashboards</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ========================================== -->
+<!-- 2. AUTHENTICATION (SIGN IN / REGISTER)     -->
+<!-- ========================================== -->
+<div id="authShell" class="auth-page hidden">
+  <div class="auth-card">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="/assets/neuro-stabilizer-mark.png" alt="NS" style="width:38px;height:38px;object-fit:contain">
+        <strong style="font:800 16px var(--head);color:#fff">NEURO-STABILIZER</strong>
+      </div>
+      <button class="button ghost small" id="authBackBtn">← Back to Site</button>
+    </div>
+
+    <!-- Toggle Tabs -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabSignIn">Sign In</button>
+      <button class="auth-tab" id="tabRegister">Create Account</button>
+    </div>
+
+    <!-- SIGN IN FORM -->
+    <form id="signInForm">
+      <h1>Sign in to your account</h1>
+      <p>Enter your registered credentials to access your tremor monitoring dashboard.</p>
+      
+      <div class="form-row">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="patient@neuro-stabilizer.local" required autocomplete="email">
+      </div>
+      <div class="form-row">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+
+      <div class="form-error" id="loginErr"></div>
+      <button class="button" type="submit" style="width:100%;margin-top:10px">Sign In to Dashboard →</button>
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form id="registerForm" class="hidden">
+      <h1>Create your account</h1>
+      <p>Register as a Patient, Family Caregiver, or Doctor to connect to the platform.</p>
+
+      <div class="form-row">
+        <label>Full Name</label>
+        <input type="text" id="regName" placeholder="e.g. John Doe" required>
+      </div>
+      <div class="form-row">
+        <label>Email Address</label>
+        <input type="email" id="regEmail" placeholder="john@example.com" required autocomplete="email">
+      </div>
+      <div class="form-row">
+        <label>Password (min 6 characters)</label>
+        <input type="password" id="regPass" placeholder="••••••••" minlength="6" required autocomplete="new-password">
+      </div>
+      <div class="form-row">
+        <label>Platform Role</label>
+        <select id="regRole" required>
+          <option value="patient">👤 Patient (Wearer of Neuro-Stabilizer)</option>
+          <option value="family">🛡️ Family / Caregiver (Authorized Support)</option>
+          <option value="doctor">🩺 Registered Doctor (Clinical Review)</option>
+        </select>
+      </div>
+
+      <div class="form-error" id="regErr"></div>
+      <button class="button" type="submit" style="width:100%;margin-top:10px">Register &amp; Open Dashboard →</button>
+    </form>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 3. PRIVATE ADMIN BACKLINK (/admin)         -->
+<!-- ========================================== -->
+<div id="adminShell" class="auth-page hidden">
+  <!-- PHASE 1: Locked -->
+  <div id="adminLocked" class="admin-card" style="width:min(520px,100%)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="/assets/neuro-stabilizer-mark.png" alt="NS" style="width:34px;height:34px">
+        <strong style="font:800 15px var(--head);color:#fff">ADMIN PASSCODE GATE</strong>
+      </div>
+      <button class="button ghost small" id="adminBackBtn1">← Public Site</button>
+    </div>
+    <span class="overline">PRIVATE EVALUATOR BACKLINK · /ADMIN</span>
+    <h1 style="font:800 22px var(--head);color:#fff;margin:8px 0 12px">Evaluator Access</h1>
+    <p style="color:var(--text-muted);font-size:13.5px;margin:0 0 20px;line-height:1.6">This panel provides evaluators and competition judges with testing tools and demo accounts. Protected by passcode.</p>
+    
+    <div class="form-row">
+      <label>Admin Passcode</label>
+      <input type="password" class="passcode-input" id="adminPassInput" placeholder="Enter passcode..." autocomplete="off">
+    </div>
+    <div class="form-error" id="adminErr">Invalid passcode. Access denied.</div>
+    <button class="button" style="width:100%;margin-top:14px" id="adminUnlockBtn">Unlock Admin Controls →</button>
+  </div>
+
+  <!-- PHASE 2: Unlocked -->
+  <div id="adminUnlocked" class="admin-card hidden">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <img src="/assets/neuro-stabilizer-mark.png" alt="NS" style="width:38px;height:38px">
+        <div>
+          <span class="overline">PRIVATE BACKLINK · UNLOCKED</span>
+          <h1 style="font:800 20px var(--head);color:#fff;margin:3px 0 0">Evaluator Telemetry &amp; Demo Credentials</h1>
+        </div>
+      </div>
+      <button class="button ghost small" id="adminBackBtn2">← Public Site</button>
+    </div>
+
+    <div class="cred-cards-grid" id="adminCredCards">
+      <!-- Populated via /api/admin/unlock -->
+    </div>
+
+    <!-- ESP32 Device Ingestion Simulator -->
+    <div class="panel" style="margin-bottom:18px">
+      <div class="panel-head">
+        <div>
+          <h2>Hardware Ingestion &amp; Battery Telemetry Simulator</h2>
+          <p>POST /api/device-events · Authenticated with X-Device-Key</p>
+        </div>
+        <span class="badge-pill cyan" id="adminDevKeyBadge">ns_dev_demo_key_2026</span>
+      </div>
+      <div class="panel-body">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px">
+          <div>
+            <label class="overline">Tremor Frequency</label>
+            <input class="input" type="number" step="0.1" id="simFreq" value="5.4" style="width:100%">
+          </div>
+          <div>
+            <label class="overline">Duration (Seconds)</label>
+            <input class="input" type="number" id="simDur" value="18" style="width:100%">
+          </div>
+          <div>
+            <label class="overline">Battery Percentage (%)</label>
+            <input class="input" type="number" id="simBatt" value="18" style="width:100%">
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="button" id="adminPushEventBtn">Transmit Simulated ESP32 Event</button>
+          <button class="button secondary" id="adminSimLowBattBtn">Simulate Low Battery (15%)</button>
+          <button class="button secondary" id="adminSimNormBattBtn">Simulate Normal Battery (82%)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 4. AUTHENTICATED WORKSPACE MODE            -->
+<!-- ========================================== -->
+<div id="appShell" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-box">
+      <img src="/assets/neuro-stabilizer-mark.png" alt="Neuro-Stabilizer">
+      <div>
+        <strong>NEURO-STABILIZER</strong>
+        <span>MONITORING SUITE</span>
+      </div>
+    </div>
+
+    <div id="sideNavContainer"></div>
+
+    <div class="sidebar-bottom">
+      <div class="nav-title">ACCOUNT &amp; SETTINGS</div>
+      <div class="nav-menu">
+        <button class="nav-btn" data-route="settings"><span class="nav-icon">⚙</span>Account Settings</button>
+        <button class="nav-btn" data-route="privacy"><span class="nav-icon">◈</span>Privacy &amp; Consent</button>
+        <button class="nav-btn" data-route="landing"><span class="nav-icon">◫</span>Public Website</button>
+        <button class="nav-btn" id="logoutBtn"><span class="nav-icon">↪</span>Sign Out</button>
+      </div>
+      <div class="user-profile-strip">
+        <div class="avatar" id="sideAvatar">--</div>
+        <div>
+          <strong id="sideName">User Name</strong>
+          <small id="sideRole">Role</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" id="mobileMenuBtn" aria-label="Open navigation" style="display:none">☰</button>
+        <span class="crumb-badge" id="crumbBadge">PATIENT / OVERVIEW</span>
+        <span class="live-pill" id="sseBadge">Live Telemetry</span>
+        <span class="sim-pill">Simulated Data</span>
+      </div>
+      <div class="topbar-right">
+        <button class="button secondary small" id="topQrBtn">📱 QR</button>
+        <button class="button secondary small" id="simEventBtn">+ Send Test Event</button>
+        <button class="icon-btn" id="notifBell" aria-label="Notifications">
+          🔔<i class="notif-unread-dot" id="unreadDot"></i>
+        </button>
+        <div style="display:flex;align-items:center;gap:9px">
+          <div class="avatar" id="topAvatar" style="width:32px;height:32px;font-size:11px">--</div>
+          <span id="topName" style="font-weight:600;font-size:13.5px;color:#fff">--</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- DYNAMIC ROUTE CONTAINER -->
+      <div id="view"></div>
+    </div>
+  </main>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL DIALOG                               -->
+<!-- ========================================== -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="modalTitle" style="color:#fff">Modal Title</h2>
+      <button class="button ghost small" id="modalClose">✕</button>
+    </div>
+    <div class="modal-body" id="modalContent"></div>
+  </div>
+</div>
+
+<!-- FLOATING TOAST -->
+<div class="toast-msg" id="toast"></div>
+
+<!-- ========================================== -->
+<!-- JAVASCRIPT LOGIC                           -->
+<!-- ========================================== -->
+<script>
+(() => {
+  const TODAY = '2026-11-28';
+  let currentUser = null;
+  let patients = [];
+  let events = [];
+  let notifications = [];
+  let notes = [];
+  let consents = [];
+  let auditLogs = [];
+  let deviceStatus = {};
+  let activeRoute = 'overview';
+  let range = 7;
+  let customFrom = '2026-11-15';
+  let customTo = TODAY;
+  let qualityFilter = 'all';
+  let selectedEventId = null;
+  let sseSource = null;
+  let isServerless = false;
+  let pollTimer = null;
+
+  // Nav items per role
+  const NAV_CONFIG = {
+    patient: [
+      ['My Dashboard', 'overview', '⌂'],
+      ['Event History', 'events', '≋'],
+      ['Notifications', 'notifications', '🔔'],
+      ['Device & Battery', 'device', '🔋'],
+      ['My Profile', 'profile', '○']
+    ],
+    family: [
+      ['Care Overview', 'overview', '⌂'],
+      ['Activity & Trends', 'analytics', '∿'],
+      ['Event History', 'events', '≋'],
+      ['Notifications', 'notifications', '🔔'],
+      ['Care Contacts', 'profile', '＋']
+    ],
+    doctor: [
+      ['Clinical Overview', 'overview', '⌂'],
+      ['Patient Directory', 'directory', '◉'],
+      ['Patient Analytics', 'analytics', '∿'],
+      ['Event History', 'events', '≋'],
+      ['Notifications', 'notifications', '🔔'],
+      ['Clinical Notes', 'notes', '✎'],
+      ['Export Reports', 'reports', '▤'],
+      ['Device Telemetry', 'device', '🔋']
+    ]
+  };
+
+  const PERMITTED_ROUTES = {
+    patient: ['overview', 'events', 'event-detail', 'notifications', 'device', 'profile', 'settings', 'privacy'],
+    family: ['overview', 'analytics', 'events', 'event-detail', 'notifications', 'profile', 'settings', 'privacy'],
+    doctor: ['overview', 'directory', 'analytics', 'events', 'event-detail', 'notifications', 'notes', 'reports', 'device', 'profile', 'settings', 'privacy']
+  };
+
+  // Utilities
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtDate = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  const fmtTime = t => {
+    if (!t) return '—';
+    const [h, m] = t.split(':').map(Number);
+    return `${String((h % 12) || 12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
+  };
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  async function api(path, opts = {}) {
+    opts.headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+    const r = await fetch(path, opts);
+    if (!r.ok) {
+      let errTxt = 'API Error';
+      try { const j = await r.json(); errTxt = j.error || errTxt; } catch {}
+      throw new Error(errTxt);
+    }
+    return r.json();
+  }
+
+  // ===== MODE SWITCHER =====
+  function showMode(mode) {
+    document.getElementById('publicShell').classList.toggle('hidden', mode !== 'public');
+    document.getElementById('authShell').classList.toggle('hidden', mode !== 'auth');
+    document.getElementById('adminShell').classList.toggle('hidden', mode !== 'admin');
+    document.getElementById('appShell').classList.toggle('hidden', mode !== 'app');
+    window.scrollTo(0, 0);
+  }
+
+  function go(route, paramId) {
+    if (paramId) selectedEventId = paramId;
+    if (route === 'landing') {
+      history.replaceState(null, '', '/');
+      showMode('public');
+      return;
+    }
+    if (!currentUser) {
+      showMode('auth');
+      return;
+    }
+    const permitted = PERMITTED_ROUTES[currentUser.role] || [];
+    if (!permitted.includes(route)) route = 'overview';
+    activeRoute = route;
+    showMode('app');
+
+    // Update active nav button
+    document.querySelectorAll('#sideNavContainer .nav-btn, .sidebar-bottom .nav-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.route === route);
+    });
+
+    const crumb = `${currentUser.role.toUpperCase()} / ${route.replace('-', ' ').toUpperCase()}`;
+    document.getElementById('crumbBadge').textContent = crumb;
+    render();
+  }
+
+  // ===== DATA FILTERING =====
+  function filteredEvents() {
+    return events.filter(e => {
+      if (qualityFilter !== 'all' && e.quality !== qualityFilter) return false;
+      if (range === 'custom') return (!customFrom || e.date >= customFrom) && (!customTo || e.date <= customTo);
+      const cutoff = new Date(TODAY + 'T12:00:00');
+      cutoff.setDate(cutoff.getDate() - (Number(range) - 1));
+      return e.date >= cutoff.toISOString().slice(0, 10);
+    });
+  }
+
+  function countUnread() {
+    return notifications.filter(n => !n.read).length;
+  }
+
+  function updateUnreadDot() {
+    const u = countUnread();
+    const dot = document.getElementById('unreadDot');
+    if (dot) dot.style.display = u > 0 ? 'block' : 'none';
+  }
+
+  // ===== BATTERY GAUGE GENERATOR =====
+  function renderBatteryGauge(pct, isCharging = false) {
+    const val = (pct == null) ? 73 : Number(pct);
+    let state = 'optimal';
+    let statusText = 'Optimal charge';
+    if (val <= 10) { state = 'low'; statusText = '⚠️ Critical — Charge glove immediately!'; }
+    else if (val <= 20) { state = 'low'; statusText = '⚠️ Low battery — Connect magnetic charger'; }
+    else if (val <= 50) { state = 'medium'; statusText = 'Moderate charge remaining'; }
+
+    return `
+      <div class="battery-visual-row">
+        <div class="battery-icon-cell">
+          <div class="battery-icon-level ${state}" style="width:${Math.max(8, val)}%"></div>
+        </div>
+        <div>
+          <div class="battery-pct-large">${val}% ${isCharging ? '⚡' : ''}</div>
+          <div class="battery-subtext">${statusText}</div>
+        </div>
+      </div>`;
+  }
+
+  // ===== PAGE COMPONENTS =====
+  function renderBatteryBanner(patientId = 'PATIENT_DEMO_001') {
+    const dev = deviceStatus['NS_DEVICE_001'] || {};
+    const pct = dev.battery_pct != null ? dev.battery_pct : 73;
+    if (pct > 20) return '';
+    const isCrit = pct <= 10;
+    return `
+      <div class="battery-warning-banner ${isCrit ? 'critical' : ''}">
+        <div class="battery-warning-icon">🪫</div>
+        <div style="flex:1">
+          <h3>${isCrit ? 'CRITICAL GLOVE BATTERY ALERT' : 'GLOVE LOW BATTERY WARNING'} (${pct}%)</h3>
+          <p>The Neuro-Stabilizer wearable device has only <strong>${pct}% battery remaining</strong> (~${(pct * 0.1).toFixed(1)} hours). Please connect the magnetic charging cable now to avoid sensor shutdown.</p>
+        </div>
+        <button class="button small ${isCrit ? 'danger' : 'secondary'}" data-route="device">View Diagnostics</button>
+      </div>`;
+  }
+
+  function rangeBar(extra = '') {
+    return `
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <select class="select" id="rangeSelect">
+          <option value="1" ${range === 1 ? 'selected' : ''}>Today</option>
+          <option value="7" ${range === 7 ? 'selected' : ''}>Last 7 Days</option>
+          <option value="30" ${range === 30 ? 'selected' : ''}>Last 30 Days</option>
+          <option value="custom" ${range === 'custom' ? 'selected' : ''}>Custom Range</option>
+        </select>
+        ${range === 'custom' ? `
+          <input class="input" type="date" value="${customFrom}" data-date-filter="from">
+          <input class="input" type="date" value="${customTo}" data-date-filter="to">
+        ` : ''}
+        ${extra}
+      </div>`;
+  }
+
+  function kpi(label, val, foot, icon = '≋', good = false) {
+    return `
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">${label}</span>
+          <div class="kpi-icon-wrap">${icon}</div>
+        </div>
+        <div class="kpi-value">${val}</div>
+        <div class="kpi-foot ${good ? 'good' : ''}">${foot}</div>
+      </div>`;
+  }
+
+  function renderFreqChart(rows) {
+    if (!rows.length) return '<div style="padding:40px;text-align:center;color:var(--text-dim)">No events recorded in this period.</div>';
+    const sorted = [...rows].reverse();
+    const w = 680, h = 220, padL = 45, padR = 25, padT = 20, padB = 35;
+    const innerW = w - padL - padR, innerH = h - padT - padB;
+    const minF = 3.5, maxF = 7.5;
+    const yB4 = padT + innerH * (1 - (4.0 - minF) / (maxF - minF));
+    const yB7 = padT + innerH * (1 - (7.0 - minF) / (maxF - minF));
+    const bandH = yB4 - yB7;
+
+    const pts = sorted.map((e, i) => {
+      const x = padL + (sorted.length > 1 ? (i / (sorted.length - 1)) * innerW : innerW / 2);
+      const y = padT + innerH * (1 - (Number(e.freq) - minF) / (maxF - minF));
+      return { x, y, e };
+    });
+    const dLine = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+
+    return `
+      <div class="chart-box" id="freqChart">
+        <div class="chart-tooltip-popup" id="chartTooltip"></div>
+        <svg viewBox="0 0 ${w} ${h}">
+          <rect x="${padL}" y="${yB7}" width="${innerW}" height="${bandH}" fill="rgba(0,242,254,0.06)" stroke="rgba(0,242,254,0.2)" stroke-dasharray="3 3"/>
+          <text x="${w - padR - 5}" y="${yB7 + 14}" fill="rgba(0,242,254,0.5)" font-size="10" font-family="var(--mono)" text-anchor="end">4–7 Hz Target Band</text>
+          ${[4, 5, 6, 7].map(f => {
+            const y = padT + innerH * (1 - (f - minF) / (maxF - minF));
+            return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" class="chart-grid-line"/><text x="${padL - 8}" y="${y + 4}" class="chart-axis-text" text-anchor="end">${f} Hz</text>`;
+          }).join('')}
+          <path d="${dLine}" class="chart-path-line"/>
+          ${pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" class="chart-circle-point" data-chart-id="${p.e.id}"/>`).join('')}
+        </svg>
+      </div>`;
+  }
+
+  // ===== DASHBOARD VIEWS =====
+  function overviewPage() {
+    const r = currentUser.role;
+    const rows = filteredEvents();
+    const todayRows = events.filter(e => e.date === TODAY);
+    const meanFreq = (rows.reduce((a, e) => a + Number(e.freq), 0) / Math.max(1, rows.length)).toFixed(1);
+    const meanDur = Math.round(rows.reduce((a, e) => a + Number(e.duration), 0) / Math.max(1, rows.length));
+    const dev = deviceStatus['NS_DEVICE_001'] || {};
+    const batteryPct = dev.battery_pct != null ? dev.battery_pct : 73;
+
+    if (r === 'patient') {
+      return `
+        ${renderBatteryBanner('PATIENT_DEMO_001')}
+        <div class="page-title-row">
+          <div>
+            <h1>Welcome back, ${esc(currentUser.name)}</h1>
+            <p>Your personal Neuro-Stabilizer assistance &amp; tremor tracking summary.</p>
+          </div>
+          ${rangeBar()}
+        </div>
+        <div class="dash-grid kpis-row">
+          ${kpi("Today's Events", todayRows.length, 'Possible tremor events', '≋')}
+          ${kpi('Glove Battery', `${batteryPct}%`, batteryPct <= 20 ? '⚠️ Low Battery — Charge Soon' : 'Rechargeable LiPo Ready', '🔋', batteryPct > 20)}
+          ${kpi('Average Frequency', `${meanFreq} Hz`, 'Measured across range', '∿')}
+          ${kpi('Device Connection', 'Online', 'ESP32 Wi-Fi Synchronized', '📶', true)}
+        </div>
+        <div class="dash-grid split-row">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Recent Tremor Event History</h2>
+                <p>Sensor measurements recorded by the wearable glove</p>
+              </div>
+              <button class="button ghost small" data-route="events">Full History →</button>
+            </div>
+            <div class="panel-body">
+              ${rows.slice(0, 5).map(e => `
+                <div class="event-row-item">
+                  <div class="status-dot ${e.ack ? '' : 'unread'}"></div>
+                  <div>
+                    <strong style="font-size:14px;color:#fff">Possible tremor event · ${Number(e.freq).toFixed(1)} Hz</strong>
+                    <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px">
+                      ${fmtDate(e.date)} at ${fmtTime(e.time)} · Lasted ${e.duration}s · ${e.quality} signal · Batt ${e.battery_pct ?? batteryPct}%
+                    </div>
+                  </div>
+                  <button class="button secondary small" data-event-modal="${e.id}">Inspect</button>
+                </div>
+              `).join('') || '<div style="padding:20px;text-align:center;color:var(--text-dim)">No events recorded.</div>'}
+            </div>
+          </section>
+          
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Wearable Glove &amp; Battery Telemetry</h2>
+                <p>Onboard sensor &amp; power diagnostics</p>
+              </div>
+              <button class="button ghost small" data-route="device">Details →</button>
+            </div>
+            <div class="panel-body">
+              <div class="battery-card" style="margin-bottom:18px">
+                <div class="battery-header">
+                  <strong>NS_DEVICE_001 Power Pack</strong>
+                  <span class="badge-pill ${batteryPct <= 20 ? 'rose' : 'emerald'}">${batteryPct}%</span>
+                </div>
+                ${renderBatteryGauge(batteryPct)}
+              </div>
+              <div style="display:grid;gap:10px">
+                <div class="setting-row" style="padding:10px 0">
+                  <div class="setting-row-text">
+                    <strong>MPU6050 Motion Sensor</strong>
+                    <p>6-Axis Accelerometer &amp; Gyroscope active</p>
+                  </div>
+                  <span class="badge-pill emerald">Good</span>
+                </div>
+                <div class="setting-row" style="padding:10px 0">
+                  <div class="setting-row-text">
+                    <strong>5-Channel Flex Sensor Array</strong>
+                    <p>Thumb, Index, Middle, Ring, Little active</p>
+                  </div>
+                  <span class="badge-pill emerald">5/5 Ready</span>
+                </div>
+                <div class="setting-row" style="padding:10px 0">
+                  <div class="setting-row-text">
+                    <strong>Primary Caregiver</strong>
+                    <p>Priya Shah (Authorized contact)</p>
+                  </div>
+                  <span class="badge-pill cyan">Connected</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>`;
+    }
+
+    if (r === 'family') {
+      const unreadNotices = notifications.filter(n => !n.acknowledged);
+      return `
+        ${renderBatteryBanner('PATIENT_DEMO_001')}
+        <div class="page-title-row">
+          <div>
+            <h1>Caregiver Monitoring Overview · Demo Patient 01</h1>
+            <p>Real-time tremor notifications, glove battery telemetry, and clinician communication.</p>
+          </div>
+          ${rangeBar()}
+        </div>
+        <div class="dash-grid kpis-row">
+          ${kpi("Today's Events", todayRows.length, 'Demo Patient 01', '≋')}
+          ${kpi('Patient Glove Battery', `${batteryPct}%`, batteryPct <= 20 ? '⚠️ Remind patient to charge' : 'Optimal power level', '🔋', batteryPct > 20)}
+          ${kpi('Mean Frequency', `${meanFreq} Hz`, `Avg duration ${meanDur}s`, '∿')}
+          ${kpi('Pending Alerts', unreadNotices.length, 'Requires acknowledgement', '🔔', unreadNotices.length === 0)}
+        </div>
+        ${unreadNotices.length ? `
+          <div class="panel" style="margin-bottom:22px">
+            <div class="panel-head">
+              <div>
+                <h2>Live Tremor &amp; Hardware Notifications</h2>
+                <p>Real-time events awaiting your review</p>
+              </div>
+              <button class="button ghost small" data-route="notifications">View All (${unreadNotices.length}) →</button>
+            </div>
+            <div class="panel-body">
+              ${unreadNotices.slice(0, 2).map(n => `
+                <div class="notice-card ${n.notif_type === 'battery_low' ? 'battery-type' : ''}">
+                  <div class="notice-head">
+                    <strong>${esc(n.title)}</strong>
+                    <span class="badge-pill amber">${fmtDate(n.date)} · ${fmtTime(n.time)}</span>
+                  </div>
+                  <p>${esc(n.body || `Measured frequency: ${Number(n.freq).toFixed(1)} Hz · Duration: ${n.duration}s · Device: ${esc(n.device_id)}`)}</p>
+                  <div class="notice-actions">
+                    <button class="button small" data-ack="${n.event_id}">Acknowledge Alert</button>
+                    <button class="button secondary small" data-event-modal="${n.event_id}">Inspect Measurement</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+        <div class="dash-grid split-row">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>7-Day Measured Tremor Trend</h2>
+                <p>Frequency in experimental 4–7 Hz window</p>
+              </div>
+              <span class="badge-pill cyan">${rows.length} events</span>
+            </div>
+            <div class="panel-body">
+              ${renderFreqChart(rows)}
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Care Team &amp; Contacts</h2>
+                <p>Authorized circle for Demo Patient 01</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="setting-row">
+                <div class="setting-row-text">
+                  <strong>Dr. A. Mehta (Registered Doctor)</strong>
+                  <p>Clinician in charge of historical tremor evaluations</p>
+                </div>
+                <button class="button secondary small" data-action="contact-doctor">Message</button>
+              </div>
+              <div class="setting-row">
+                <div class="setting-row-text">
+                  <strong>Priya Shah (You · Primary Caregiver)</strong>
+                  <p>Authorized to receive real-time notifications</p>
+                </div>
+                <span class="badge-pill emerald">Active</span>
+              </div>
+            </div>
+          </section>
+        </div>`;
+    }
+
+    // Doctor Overview
+    return `
+      <div class="page-title-row">
+        <div>
+          <h1>Clinical Monitoring Overview</h1>
+          <p>Analytical overview of assigned tremor patients, device telemetry, and frequency metrics.</p>
+        </div>
+        ${rangeBar('<button class="button secondary" data-action="report">Export Clinical Summary</button>')}
+      </div>
+      <div class="dash-grid kpis-row">
+        ${kpi('Assigned Patients', String(patients.length).padStart(2, '0'), 'Authorized records in database', '◉')}
+        ${kpi('Events in Range', rows.length, 'Demo Patient 01 period', '≋')}
+        ${kpi('Mean Frequency', `${meanFreq} Hz`, 'Target band: 4–7 Hz', '∿')}
+        ${kpi('Device Battery Health', `${batteryPct}%`, 'NS_DEVICE_001 active', '🔋', batteryPct > 20)}
+      </div>
+      <div class="dash-grid split-row">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Event Frequency Over Time (Demo Patient 01)</h2>
+              <p>Interactive measured points · 4–7 Hz exploration region</p>
+            </div>
+            <button class="button ghost small" data-route="analytics">Deep Analytics →</button>
+          </div>
+          <div class="panel-body">
+            ${renderFreqChart(rows)}
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Assigned Patients Quick Directory</h2>
+              <p>Device connectivity &amp; battery status</p>
+            </div>
+            <button class="button ghost small" data-route="directory">View All →</button>
+          </div>
+          <div class="panel-body">
+            ${patients.map(p => {
+              const devStat = deviceStatus[p.device_id] || {};
+              const batt = devStat.battery_pct != null ? devStat.battery_pct : p.battery_pct;
+              return `
+                <div class="setting-row" style="padding:12px 0">
+                  <div class="setting-row-text">
+                    <strong>${esc(p.name)} <span class="mono" style="font-size:11px;color:var(--text-dim)">(${esc(p.id)})</span></strong>
+                    <p>${esc(p.device_id)} · Battery: <strong>${batt != null ? batt + '%' : '—'}</strong></p>
+                  </div>
+                  <span class="badge-pill ${batt != null && batt <= 20 ? 'rose' : 'emerald'}">${batt != null && batt <= 20 ? 'Low Batt' : 'Online'}</span>
+                </div>`;
+            }).join('')}
+          </div>
+        </section>
+      </div>`;
+  }
+
+  // ===== ANALYTICS PAGE =====
+  function analyticsPage() {
+    const rows = filteredEvents();
+    const meanFreq = (rows.reduce((a, e) => a + Number(e.freq), 0) / Math.max(1, rows.length)).toFixed(1);
+    const meanDur = Math.round(rows.reduce((a, e) => a + Number(e.duration), 0) / Math.max(1, rows.length));
+
+    const dayLabels = [], dayCounts = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(TODAY + 'T12:00:00'); d.setDate(d.getDate() - i);
+      const iso = d.toISOString().slice(0, 10);
+      dayLabels.push(d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }));
+      dayCounts.push(events.filter(e => e.date === iso).length);
+    }
+    const maxDay = Math.max(1, ...dayCounts);
+
+    const freqBins = [4.0, 4.5, 5.0, 5.5, 6.0, 6.5].map(low => rows.filter(e => e.freq >= low && e.freq < low + 0.5).length);
+    const maxFreqBin = Math.max(1, ...freqBins);
+
+    return `
+      <div class="page-title-row">
+        <div>
+          <h1>Patient Analytics Suite · Demo Patient 01</h1>
+          <p>Detailed historical frequency distribution, event durations, and sensor quality indices.</p>
+        </div>
+        ${rangeBar('<button class="button secondary" data-action="report">Export PDF / HTML</button>')}
+      </div>
+      <div class="dash-grid kpis-row">
+        ${kpi('Events in Window', rows.length, 'Selected date range', '≋')}
+        ${kpi('Mean Frequency', `${meanFreq} Hz`, 'Clustered in 4–7 Hz', '∿')}
+        ${kpi('Average Duration', `${meanDur} sec`, 'Per detected event', '◷')}
+        ${kpi('Good Sensor Ratio', `${Math.round((rows.filter(e => e.quality === 'Good').length / Math.max(1, rows.length)) * 100)}%`, 'MPU6050 + 5 flex channels', '⌁', true)}
+      </div>
+      <div class="dash-grid charts-2col">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>1. Measured Frequency Over Time</h2>
+              <p>Points mapped against 4–7 Hz region</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            ${renderFreqChart(rows)}
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>2. Events Per Day (Past Week)</h2>
+              <p>Daily tremor occurrence frequency</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="hist-bar-chart">
+              ${dayCounts.map((n, i) => `<div class="hist-bar" style="height:${Math.max(12, (n / maxDay) * 160)}px" data-tip="${dayLabels[i]}: ${n} events"></div>`).join('')}
+            </div>
+            <div class="hist-labels">
+              ${dayLabels.map(l => `<span>${l}</span>`).join('')}
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>3. Frequency Distribution Histogram</h2>
+              <p>0.5 Hz resolution bins across target spectrum</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="hist-bar-chart">
+              ${freqBins.map((n, i) => `<div class="hist-bar" style="height:${Math.max(12, (n / maxFreqBin) * 160)}px" data-tip="${(4 + i*0.5).toFixed(1)}–${(4.5 + i*0.5).toFixed(1)} Hz: ${n}"></div>`).join('')}
+            </div>
+            <div class="hist-labels">
+              <span>4.0–4.5</span><span>4.5–5.0</span><span>5.0–5.5</span><span>5.5–6.0</span><span>6.0–6.5</span><span>6.5–7.0</span>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>4. Sensor Signal Integrity Breakdown</h2>
+              <p>Data quality classified by ESP32 firmware</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>High Signal Quality (Good)</strong>
+                <p>Clean 6-axis accelerometer &amp; steady flex reading</p>
+              </div>
+              <span class="badge-pill emerald">${rows.filter(e => e.quality === 'Good').length} events</span>
+            </div>
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>Moderate Signal Quality (Fair)</strong>
+                <p>Elevated noise floor or rapid finger movement</p>
+              </div>
+              <span class="badge-pill amber">${rows.filter(e => e.quality !== 'Good').length} events</span>
+            </div>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  // ===== EVENTS PAGE =====
+  function eventsPage() {
+    const rows = filteredEvents();
+    return `
+      <div class="page-title-row">
+        <div>
+          <h1>Event Telemetry History</h1>
+          <p>Filterable record of possible tremor events captured by the wearable device.</p>
+        </div>
+        ${rangeBar(`
+          <select class="select" id="qualityFilter">
+            <option value="all" ${qualityFilter === 'all' ? 'selected' : ''}>All Sensor Qualities</option>
+            <option value="Good" ${qualityFilter === 'Good' ? 'selected' : ''}>Good Only</option>
+            <option value="Fair" ${qualityFilter === 'Fair' ? 'selected' : ''}>Fair Only</option>
+          </select>
+          <button class="button secondary" data-action="export">Export CSV</button>
+        `)}
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Recorded Events (${rows.length})</h2>
+            <p>Click Inspect on any event to see detailed readings</p>
+          </div>
+          <span class="badge-pill cyan">Persisted in SQLite</span>
+        </div>
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Event ID</th>
+                <th>Date &amp; Time</th>
+                <th>Frequency</th>
+                <th>Duration</th>
+                <th>Battery</th>
+                <th>Sensor Quality</th>
+                <th>Device ID</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(e => `
+                <tr>
+                  <td><strong style="color:var(--cyan)">${e.id}</strong></td>
+                  <td>${fmtDate(e.date)} · ${fmtTime(e.time)}</td>
+                  <td><strong>${Number(e.freq).toFixed(1)} Hz</strong></td>
+                  <td>${e.duration}s</td>
+                  <td>${e.battery_pct != null ? `${e.battery_pct}%` : '—'}</td>
+                  <td><span class="badge-pill ${e.quality === 'Good' ? 'emerald' : 'amber'}">${e.quality}</span></td>
+                  <td>${esc(e.device_id)}</td>
+                  <td><span class="badge-pill ${e.ack ? 'cyan' : 'amber'}">${e.ack ? 'Acknowledged' : 'Unread'}</span></td>
+                  <td><button class="button secondary small" data-event-modal="${e.id}">Inspect</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  // ===== NOTIFICATIONS PAGE =====
+  function notificationsPage() {
+    const unread = countUnread();
+    return `
+      <div class="page-title-row">
+        <div>
+          <h1>Notification &amp; Alert Centre</h1>
+          <p>In-app alerts for tremor measurements and glove charging warnings.</p>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="button secondary" data-action="mark-all">Mark All Read</button>
+          <button class="button ghost" data-action="request-push">Enable Browser Push</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Live Notifications Queue</h2>
+            <p>${unread} unread notifications pending</p>
+          </div>
+          <span class="badge-pill ${unread ? 'amber' : 'emerald'}">${unread} Unread</span>
+        </div>
+        <div class="panel-body">
+          ${notifications.length ? notifications.map(n => `
+            <div class="notice-card ${n.read ? 'read' : ''} ${n.notif_type === 'battery_low' ? 'battery-type' : ''}">
+              <div class="notice-head">
+                <strong>${n.notif_type === 'battery_low' ? '🪫 GLOVE CHARGING ALERT' : '⚡ TREMOR MEASUREMENT'} · ${esc(n.title)}</strong>
+                <span class="mono" style="font-size:11.5px;color:var(--text-dim)">${fmtDate(n.date)} · ${fmtTime(n.time)}</span>
+              </div>
+              <p>${esc(n.body || `Measured frequency: ${Number(n.freq).toFixed(1)} Hz · Duration: ${n.duration}s · Device: ${esc(n.device_id)}`)}</p>
+              <div class="notice-actions">
+                ${!n.acknowledged ? `<button class="button small" data-ack="${n.event_id}">Acknowledge Alert</button>` : '<span class="badge-pill emerald">Acknowledged</span>'}
+                <button class="button secondary small" data-event-modal="${n.event_id}">View Details</button>
+              </div>
+            </div>
+          `).join('') : '<div style="padding:40px;text-align:center;color:var(--text-dim)">No notifications in queue.</div>'}
+        </div>
+      </div>`;
+  }
+
+  // ===== DEVICE & BATTERY MANAGEMENT PAGE =====
+  function devicePage() {
+    const dev = deviceStatus['NS_DEVICE_001'] || {};
+    const batteryPct = dev.battery_pct != null ? dev.battery_pct : 73;
+    return `
+      <div class="page-title-row">
+        <div>
+          <h1>Wearable Hardware &amp; Battery Telemetry</h1>
+          <p>Live diagnostics for Neuro-Stabilizer NS_DEVICE_001.</p>
+        </div>
+        <button class="button secondary" data-action="sync">Check Ingestion Health</button>
+      </div>
+
+      ${renderBatteryBanner('PATIENT_DEMO_001')}
+
+      <div class="dash-grid charts-2col">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Rechargeable Battery Diagnostics</h2>
+              <p>Onboard LiPo cell telemetry</p>
+            </div>
+            <span class="badge-pill ${batteryPct <= 20 ? 'rose' : 'emerald'}">${batteryPct}%</span>
+          </div>
+          <div class="panel-body">
+            <div class="battery-card" style="margin-bottom:20px">
+              ${renderBatteryGauge(batteryPct)}
+            </div>
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>Battery Chemistry &amp; Voltage</strong>
+                <p>Rechargeable 3.7V Lithium-Polymer (LiPo) cell</p>
+              </div>
+              <span class="mono" style="color:var(--cyan)">~3.95 V</span>
+            </div>
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>Estimated Operational Runtime</strong>
+                <p>Calculated from continuous MPU6050 &amp; Wi-Fi draw</p>
+              </div>
+              <span class="mono" style="color:#fff">~${(batteryPct * 0.08).toFixed(1)} Hours</span>
+            </div>
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>Charging Cable Connection</strong>
+                <p>Magnetic contact USB-C charging dock</p>
+              </div>
+              <span class="badge-pill ${batteryPct <= 20 ? 'amber' : 'emerald'}">${batteryPct <= 20 ? 'Needs Charge' : 'Ready'}</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Hardware Specifications</h2>
+              <p>Connected component profile</p>
+            </div>
+            <span class="badge-pill cyan">Firmware v1.4</span>
+          </div>
+          <div class="panel-body">
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>ESP32 DevKit V1 Microcontroller</strong>
+                <p>Dual-core Tensilica Xtensa @ 240MHz, 2.4GHz Wi-Fi</p>
+              </div>
+              <span class="badge-pill emerald">Online</span>
+            </div>
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>MPU6050 Motion Sensor</strong>
+                <p>6-Axis accelerometer and gyro running ~4–7 Hz filter</p>
+              </div>
+              <span class="badge-pill emerald">Good</span>
+            </div>
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>5x Finger Flex Sensors</strong>
+                <p>Channels: Thumb, Index, Middle, Ring, Little</p>
+              </div>
+              <span class="badge-pill emerald">5 Channels</span>
+            </div>
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>TB6612FNG Dual Motor Driver</strong>
+                <p>2x N20 geared micro motors with tendon cables</p>
+              </div>
+              <span class="badge-pill cyan">Calibrated</span>
+            </div>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  // ===== DIRECTORY PAGE (DOCTOR) =====
+  function directoryPage() {
+    return `
+      <div class="page-title-row">
+        <div>
+          <h1>Authorized Patient Directory</h1>
+          <p>Assigned patient records, device connectivity, and live battery telemetry.</p>
+        </div>
+        <div style="display:flex;gap:10px">
+          <input class="input" id="patientSearch" placeholder="Search patient name or ID...">
+          <button class="button secondary" data-action="export">Export CSV</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Assigned Patient Profiles (${patients.length})</h2>
+            <p>Doctor Dr. A. Mehta access list</p>
+          </div>
+          <span class="badge-pill cyan">Active Roster</span>
+        </div>
+        <div class="panel-body">
+          ${patients.map(p => {
+            const devStat = deviceStatus[p.device_id] || {};
+            const batt = devStat.battery_pct != null ? devStat.battery_pct : p.battery_pct;
+            return `
+              <div class="setting-row" data-search="${(p.name + ' ' + p.id + ' ' + p.device_id).toLowerCase()}">
+                <div style="display:flex;align-items:center;gap:14px">
+                  <div class="avatar" style="width:42px;height:42px;font-size:14px">${p.initials}</div>
+                  <div class="setting-row-text">
+                    <strong>${esc(p.name)} <span class="mono" style="font-size:11px;color:var(--text-dim)">(${esc(p.id)})</span></strong>
+                    <p>Device: <code class="mono" style="color:var(--cyan)">${esc(p.device_id)}</code> · Battery: <strong>${batt != null ? batt + '%' : '—'}</strong> · Last seen: ${esc(p.last_seen || '—')}</p>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <span class="badge-pill ${batt != null && batt <= 20 ? 'rose' : 'emerald'}">${batt != null && batt <= 20 ? 'Low Batt' : 'Connected'}</span>
+                  <button class="button secondary small" data-route="analytics">View Analytics</button>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }
+
+  // ===== CLINICAL NOTES PAGE =====
+  function notesPage() {
+    return `
+      <div class="page-title-row">
+        <div>
+          <h1>Doctor Clinical Observations</h1>
+          <p>Author-attributed clinician observations stored in database, distinct from raw sensor data.</p>
+        </div>
+        <button class="button" data-action="add-note">+ Add Observation Note</button>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Demo Patient 01 Observations</h2>
+            <p>Historical clinical review records</p>
+          </div>
+          <span class="badge-pill cyan">Doctor Authored</span>
+        </div>
+        <div class="panel-body">
+          ${notes.map(n => `
+            <div style="padding:16px 20px;background:rgba(255,255,255,0.02);border:1px solid var(--border-subtle);border-left:3px solid var(--cyan);border-radius:var(--radius-md);margin-bottom:12px">
+              <p style="font-size:14px;color:#fff;margin:0 0 8px;line-height:1.6">${esc(n.text)}</p>
+              <small class="mono" style="color:var(--text-dim);font-size:11px">CLINICIAN OBSERVATION · ${esc(n.author_name)} · ${esc(n.created_at)}</small>
+            </div>
+          `).join('') || '<div style="padding:30px;text-align:center;color:var(--text-dim)">No clinical notes added yet.</div>'}
+        </div>
+      </div>`;
+  }
+
+  // ===== EXPORT REPORTS PAGE =====
+  function reportsPage() {
+    const rows = filteredEvents();
+    const meanFreq = (rows.reduce((a, e) => a + Number(e.freq), 0) / Math.max(1, rows.length)).toFixed(1);
+    const meanDur = (rows.reduce((a, e) => a + Number(e.duration), 0) / Math.max(1, rows.length)).toFixed(1);
+    return `
+      <div class="page-title-row">
+        <div>
+          <h1>Exportable Clinical Summary Reports</h1>
+          <p>Generate printable HTML/PDF summaries of tremor metrics for medical consultations.</p>
+        </div>
+        ${rangeBar('<button class="button" data-action="report">Generate &amp; Print Report</button>')}
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Summary Preview · Demo Patient 01</h2>
+            <p>Descriptive synthetic dataset summary — not a diagnostic document</p>
+          </div>
+          <span class="badge-pill amber">Prototype Data</span>
+        </div>
+        <div class="panel-body">
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:20px">
+            <div class="kpi-card" style="padding:16px">
+              <span class="kpi-label">Patient ID</span>
+              <div class="kpi-value" style="font-size:18px">PATIENT_DEMO_001</div>
+            </div>
+            <div class="kpi-card" style="padding:16px">
+              <span class="kpi-label">Events Analyzed</span>
+              <div class="kpi-value" style="font-size:18px">${rows.length}</div>
+            </div>
+            <div class="kpi-card" style="padding:16px">
+              <span class="kpi-label">Mean Frequency</span>
+              <div class="kpi-value" style="font-size:18px">${meanFreq} Hz</div>
+            </div>
+            <div class="kpi-card" style="padding:16px">
+              <span class="kpi-label">Average Duration</span>
+              <div class="kpi-value" style="font-size:18px">${meanDur}s</div>
+            </div>
+          </div>
+          <h3 style="font:700 15px var(--head);margin:20px 0 10px;color:#fff">Clinician Observations Included</h3>
+          ${notes.map(n => `<p style="font-size:13.5px;color:var(--text-muted);border-left:2px solid var(--cyan);padding-left:12px">${esc(n.text)} <small style="color:var(--text-dim)">(${esc(n.author_name)})</small></p>`).join('')}
+        </div>
+      </div>`;
+  }
+
+  // ===== PROFILE & CONTACTS PAGE =====
+  function profilePage() {
+    return `
+      <div class="page-title-row">
+        <div>
+          <h1>Profile &amp; Support Circle</h1>
+          <p>Patient identity and authorized care contacts.</p>
+        </div>
+      </div>
+      <div class="dash-grid charts-2col">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Profile Details</h2>
+              <p>Registered account identity</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>Full Name</strong>
+                <p>${esc(currentUser.name)}</p>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>Email Address</strong>
+                <p>${esc(currentUser.email)}</p>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>Platform Role</strong>
+                <p style="text-transform:capitalize">${esc(currentUser.role)}</p>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>Assigned Wearable</strong>
+                <p>Neuro-Stabilizer NS_DEVICE_001</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Authorized Care Circle</h2>
+              <p>People who receive alerts &amp; historical summaries</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>Priya Shah (Family Caregiver)</strong>
+                <p>Authorized to receive live tremor and low battery alerts</p>
+              </div>
+              <span class="badge-pill emerald">Active</span>
+            </div>
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>Dr. A. Mehta (Registered Doctor)</strong>
+                <p>Authorized for historical analytics &amp; notes</p>
+              </div>
+              <button class="button secondary small" data-action="contact-doctor">Contact</button>
+            </div>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  // ===== SETTINGS PAGE =====
+  function settingsPage() {
+    return `
+      <div class="page-title-row">
+        <div>
+          <h1>Account &amp; Platform Settings</h1>
+          <p>Manage notification preferences and data exports.</p>
+        </div>
+      </div>
+      <div class="dash-grid charts-2col">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Alert &amp; Telemetry Preferences</h2>
+              <p>Control live notifications</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>In-App Live Tremor Alerts</strong>
+                <p>Display real-time banner when possible tremor is detected</p>
+              </div>
+              <input class="toggle-switch" type="checkbox" checked aria-label="In-app alerts">
+            </div>
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>Low Battery Glove Warnings</strong>
+                <p>Notify when wearable battery drops below 20%</p>
+              </div>
+              <input class="toggle-switch" type="checkbox" checked aria-label="Battery alerts">
+            </div>
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>Browser Push Notifications</strong>
+                <p>Receive alerts even when tab is in background</p>
+              </div>
+              <button class="button secondary small" data-action="request-push">Configure</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Data Management &amp; Persistence</h2>
+              <p>Database backup and export</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <p style="font-size:13.5px;color:var(--text-muted);line-height:1.6;margin:0 0 18px">All event history, caregiver consents, and clinician notes are persisted in the local SQLite database (<code class="mono" style="color:var(--cyan)">neuro_stabilizer.db</code>).</p>
+            <div style="display:flex;gap:10px">
+              <button class="button secondary" data-action="export">Download CSV Dataset</button>
+              <button class="button secondary" data-action="sync">Verify API Health</button>
+            </div>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  // ===== PRIVACY & AUDIT LOG PAGE =====
+  function privacyPage() {
+    return `
+      <div class="page-title-row">
+        <div>
+          <h1>Privacy, Consent &amp; Audit Logs</h1>
+          <p>Granular caregiver access control and tamper-evident audit logging.</p>
+        </div>
+      </div>
+      <div class="dash-grid charts-2col">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Caregiver Consent Controls</h2>
+              <p>Patient-managed sharing permissions</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            ${consents.map(c => `
+              <div class="setting-row">
+                <div class="setting-row-text">
+                  <strong>${esc(c.grantee_name)} (${esc(c.grantee_role)})</strong>
+                  <p>Authorized access to PATIENT_DEMO_001 telemetry</p>
+                </div>
+                <input class="toggle-switch" type="checkbox" data-consent-role="${c.grantee_role}" ${c.enabled ? 'checked' : ''}>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Access Audit Log</h2>
+              <p>Immutable server access log</p>
+            </div>
+            <span class="badge-pill cyan">Security Trail</span>
+          </div>
+          <div class="panel-body">
+            ${auditLogs.slice(0, 8).map(a => `
+              <div class="event-row-item">
+                <div class="status-dot"></div>
+                <div class="setting-row-text">
+                  <strong>${esc(a.action)}</strong>
+                  <p>${esc(a.actor)} · <span class="mono">${esc(a.ts)}</span></p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      </div>`;
+  }
+
+  // ===== RENDER DISPATCHER =====
+  function render() {
+    if (!currentUser) return;
+    const v = document.getElementById('view');
+    const routeMap = {
+      overview: overviewPage, analytics: analyticsPage, events: eventsPage,
+      notifications: notificationsPage, device: devicePage, directory: directoryPage,
+      notes: notesPage, reports: reportsPage, profile: profilePage,
+      settings: settingsPage, privacy: privacyPage
+    };
+    v.innerHTML = (routeMap[activeRoute] || overviewPage)();
+    bindViewEvents();
+    updateUnreadDot();
+  }
+
+  // ===== MODALS & ACTIONS =====
+  function showModal(title, contentHtml) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalContent').innerHTML = contentHtml;
+    document.getElementById('modalBackdrop').classList.add('open');
+  }
+
+  function openEventModal(id) {
+    const e = events.find(x => x.id === id);
+    if (!e) return;
+    selectedEventId = e.id;
+    showModal(`Event Details · ${e.id}`, `
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px">
+        <div class="kpi-card" style="padding:14px">
+          <span class="kpi-label">Recorded Timestamp</span>
+          <div style="font:600 14px var(--mono);color:#fff;margin-top:4px">${fmtDate(e.date)} · ${fmtTime(e.time)}</div>
+        </div>
+        <div class="kpi-card" style="padding:14px">
+          <span class="kpi-label">Measured Frequency</span>
+          <div style="font:700 16px var(--mono);color:var(--cyan);margin-top:4px">${Number(e.freq).toFixed(1)} Hz</div>
+        </div>
+        <div class="kpi-card" style="padding:14px">
+          <span class="kpi-label">Duration</span>
+          <div style="font:600 14px var(--mono);color:#fff;margin-top:4px">${e.duration} seconds</div>
+        </div>
+        <div class="kpi-card" style="padding:14px">
+          <span class="kpi-label">Glove Battery</span>
+          <div style="font:600 14px var(--mono);color:#fff;margin-top:4px">${e.battery_pct != null ? e.battery_pct + '%' : '73%'}</div>
+        </div>
+        <div class="kpi-card" style="padding:14px">
+          <span class="kpi-label">Sensor Quality</span>
+          <div style="font:600 14px var(--mono);color:#34d399;margin-top:4px">${e.quality}</div>
+        </div>
+        <div class="kpi-card" style="padding:14px">
+          <span class="kpi-label">Device Identifier</span>
+          <div style="font:600 14px var(--mono);color:#fff;margin-top:4px">${e.device_id}</div>
+        </div>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-muted);line-height:1.6">This possible tremor event was detected within the experimental 4–7 Hz window. It is an engineering movement observation, not a medical diagnosis.</p>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        ${!e.ack ? `<button class="button small" id="modalAckBtn">Acknowledge Event</button>` : '<span class="badge-pill emerald">Acknowledged</span>'}
+        <button class="button secondary small" id="modalCloseInner">Close</button>
+      </div>`);
+
+    const ack = document.getElementById('modalAckBtn');
+    if (ack) ack.onclick = () => ackEvent(e.id);
+    document.getElementById('modalCloseInner').onclick = () => document.getElementById('modalBackdrop').classList.remove('open');
+  }
+
+  async function ackEvent(id) {
+    try {
+      await api(`/api/events/${id}/acknowledge`, { method: 'POST' });
+      document.getElementById('modalBackdrop').classList.remove('open');
+      await loadBootstrap();
+      showToast(`Event ${id} acknowledged.`);
+    } catch (err) { showToast(err.message); }
+  }
+
+  async function sendTestEvent(battOverride) {
+    const freqs = [5.2, 5.6, 4.8, 6.1, 5.4], durs = [15, 18, 12, 22, 16];
+    const idx = events.length % freqs.length;
+    const batt = (battOverride !== undefined) ? battOverride : [73, 45, 18, 65, 14][idx];
+    try {
+      const res = await api('/api/device-events', {
+        method: 'POST',
+        body: JSON.stringify({
+          device_id: 'NS_DEVICE_001',
+          frequency_hz: freqs[idx],
+          duration_seconds: durs[idx],
+          intensity_estimate: 0.65,
+          sensor_quality: 'good',
+          battery_pct: batt,
+          is_simulated: true
+        })
+      });
+      if (isServerless && res.event) {
+        events.unshift(res.event);
+        notifications.unshift({
+          event_id: res.event.id, patient_id: res.event.patient_id, title: 'Possible tremor event recorded',
+          body: `Measured frequency: ${res.event.freq} Hz · ${res.event.duration}s · Batt ${batt}%`,
+          date: res.event.date, time: res.event.time, freq: res.event.freq, duration: res.event.duration,
+          device_id: res.event.device_id, notif_type: 'tremor_event', battery_pct: batt,
+          read: 0, acknowledged: 0
+        });
+        deviceStatus[res.event.device_id] = Object.assign(deviceStatus[res.event.device_id] || {}, { battery_pct: batt });
+        render();
+        if (batt <= 20) showToast(`🪫 Low battery warning (${batt}%) — please charge the glove soon.`);
+      }
+      showToast(`Simulated event sent (${freqs[idx]} Hz · Batt ${batt}%).`);
+    } catch (err) { showToast(err.message); }
+  }
+
+  function exportCsv() {
+    const rows = filteredEvents();
+    const csv = ['Event ID,Date,Time,Frequency Hz,Duration sec,Battery Pct,Sensor Quality,Device ID,Status',
+      ...rows.map(e => [e.id, e.date, e.time, e.freq, e.duration, e.battery_pct ?? '', e.quality, e.device_id, e.ack ? 'Acknowledged' : 'Unread'].join(','))
+    ].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'neuro-stabilizer-events.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('Event history exported to CSV.');
+  }
+
+  function exportReport() {
+    const rows = filteredEvents();
+    const mean = (rows.reduce((a, e) => a + Number(e.freq), 0) / Math.max(1, rows.length)).toFixed(1);
+    const dur = (rows.reduce((a, e) => a + Number(e.duration), 0) / Math.max(1, rows.length)).toFixed(1);
+    const doc = `<!doctype html><html><head><meta charset="utf-8"><title>Neuro-Stabilizer Summary Report</title><style>body{font:14px Arial,sans-serif;color:#0f172a;margin:40px;line-height:1.6}h1{font-size:24px;margin-bottom:4px}.banner{padding:12px 16px;background:#fef3c7;border:1px solid #fde68a;border-radius:6px;margin:16px 0}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{padding:8px 12px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:12px}th{background:#f8fafc}</style></head><body><button onclick="print()" style="padding:8px 16px;background:#0d9488;color:#fff;border:0;border-radius:4px;cursor:pointer">Print / Save PDF</button><h1>Neuro-Stabilizer · Clinical Summary Report</h1><p>Patient ID: PATIENT_DEMO_001 · Events Analyzed: ${rows.length} · Mean Frequency: ${mean} Hz · Mean Duration: ${dur}s</p><div class="banner"><strong>PROTOTYPE EXPERIMENTAL NOTICE:</strong> Sensor readings are synthetic. This report is for student engineering demonstration, not a medical diagnosis.</div><table><thead><tr><th>Event ID</th><th>Date</th><th>Time</th><th>Freq (Hz)</th><th>Duration</th><th>Battery</th><th>Quality</th></tr></thead><tbody>${rows.map(e => `<tr><td>${e.id}</td><td>${fmtDate(e.date)}</td><td>${fmtTime(e.time)}</td><td>${Number(e.freq).toFixed(1)}</td><td>${e.duration}s</td><td>${e.battery_pct != null ? e.battery_pct + '%' : '—'}</td><td>${e.quality}</td></tr>`).join('')}</tbody></table></body></html>`;
+    const url = URL.createObjectURL(new Blob([doc], { type: 'text/html' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'neuro-stabilizer-clinical-summary.html'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('Printable summary report exported.');
+  }
+
+  async function handleAction(a) {
+    if (a === 'mark-all') {
+      await api('/api/notifications/read-all', { method: 'POST' });
+      await loadBootstrap();
+      showToast('All notifications marked as read.');
+      return;
+    }
+    if (a === 'request-push') {
+      if (!('Notification' in window)) { showToast('Browser notifications not supported.'); return; }
+      Notification.requestPermission().then(p => showToast(p === 'granted' ? 'Browser notifications enabled!' : 'Permission denied.'));
+      return;
+    }
+    if (a === 'add-note') {
+      showModal('Add Clinical Observation Note', `
+        <div class="form-row">
+          <label>Clinician Observation</label>
+          <textarea class="input" id="noteInput" placeholder="Enter clinical observation..." style="width:100%;height:100px"></textarea>
+        </div>
+        <button class="button" id="saveNoteBtn">Save Note to Database</button>`);
+      document.getElementById('saveNoteBtn').onclick = async () => {
+        const text = document.getElementById('noteInput').value.trim();
+        if (!text) return showToast('Please enter note text.');
+        await api('/api/notes', { method: 'POST', body: JSON.stringify({ text }) });
+        document.getElementById('modalBackdrop').classList.remove('open');
+        await loadBootstrap();
+        showToast('Clinical observation saved.');
+      };
+      return;
+    }
+    if (a === 'export') { exportCsv(); return; }
+    if (a === 'report') { exportReport(); return; }
+    if (a === 'sync') {
+      const h = await api('/api/health');
+      showToast(`Backend OK: Database=${h.db}, Active SSE streams=${h.sse_clients}`);
+      return;
+    }
+    if (a === 'contact-doctor') {
+      showToast('Clinician messaging: Dr. A. Mehta notified of communication request.');
+    }
+  }
+
+  function bindViewEvents() {
+    document.querySelectorAll('#view [data-route]').forEach(b => b.addEventListener('click', () => go(b.dataset.route)));
+    document.querySelectorAll('#view [data-event-modal]').forEach(b => b.addEventListener('click', () => openEventModal(b.dataset.eventModal)));
+    document.querySelectorAll('#view [data-ack]').forEach(b => b.addEventListener('click', () => ackEvent(b.dataset.ack)));
+    document.querySelectorAll('#view [data-action]').forEach(b => b.addEventListener('click', () => handleAction(b.dataset.action)));
+    document.querySelectorAll('#view [data-consent-role]').forEach(t => t.addEventListener('change', async () => {
+      await api('/api/privacy/consent', { method: 'POST', body: JSON.stringify({ grantee_role: t.dataset.consentRole, enabled: t.checked }) });
+      await loadBootstrap();
+      showToast('Consent updated.');
+    }));
+    const rs = document.getElementById('rangeSelect');
+    if (rs) rs.addEventListener('change', () => { range = rs.value === 'custom' ? 'custom' : Number(rs.value); render(); });
+    document.querySelectorAll('#view [data-date-filter]').forEach(inp => inp.addEventListener('change', () => {
+      if (inp.dataset.dateFilter === 'from') customFrom = inp.value; else customTo = inp.value; render();
+    }));
+    const qf = document.getElementById('qualityFilter');
+    if (qf) qf.addEventListener('change', () => { qualityFilter = qf.value; render(); });
+    const ps = document.getElementById('patientSearch');
+    if (ps) ps.addEventListener('input', () => {
+      const q = ps.value.toLowerCase();
+      document.querySelectorAll('[data-search]').forEach(el => el.classList.toggle('hidden', !el.dataset.search.includes(q)));
+    });
+
+    // Chart tooltips
+    document.querySelectorAll('.chart-circle-point').forEach(pt => {
+      pt.addEventListener('mouseenter', () => {
+        const e = events.find(x => x.id === pt.dataset.chartId);
+        const tip = document.getElementById('chartTooltip');
+        const wrap = document.getElementById('freqChart');
+        if (!e || !tip || !wrap) return;
+        tip.innerHTML = `<strong>${fmtDate(e.date)}</strong> · ${Number(e.freq).toFixed(1)} Hz · ${e.duration}s · Batt ${e.battery_pct ?? 73}%`;
+        const b = pt.getBoundingClientRect(), p = wrap.getBoundingClientRect();
+        tip.style.left = (b.left - p.left) + 'px';
+        tip.style.top = (b.top - p.top) + 'px';
+        tip.style.opacity = '1';
+      });
+      pt.addEventListener('mouseleave', () => {
+        const tip = document.getElementById('chartTooltip');
+        if (tip) tip.style.opacity = '0';
+      });
+      pt.addEventListener('click', () => openEventModal(pt.dataset.chartId));
+    });
+  }
+
+  // ===== BOOTSTRAP & SSE =====
+  async function loadBootstrap() {
+    const res = await api('/api/bootstrap');
+    currentUser = res.user;
+    patients = res.patients || [];
+    events = res.events || [];
+    notifications = res.notifications || [];
+    notes = res.notes || [];
+    consents = res.consents || [];
+    auditLogs = res.audit_logs || [];
+    deviceStatus = res.device_status || {};
+    isServerless = Boolean(res.serverless);
+    const sseBadge = document.getElementById('sseBadge');
+    if (sseBadge && isServerless) sseBadge.textContent = 'Cloud Sync';
+
+    // Update User Avatar and Name
+    const init = currentUser.initials || currentUser.name.slice(0, 2).toUpperCase();
+    document.getElementById('sideAvatar').textContent = init;
+    document.getElementById('topAvatar').textContent = init;
+    document.getElementById('sideName').textContent = currentUser.name;
+    document.getElementById('topName').textContent = currentUser.name;
+    document.getElementById('sideRole').textContent = `${currentUser.role} Account`;
+
+    // Build sidebar nav
+    const items = NAV_CONFIG[currentUser.role] || NAV_CONFIG.patient;
+    const navHtml = `
+      <div class="nav-title">WORKSPACE VIEWS</div>
+      <div class="nav-menu">
+        ${items.map(([label, route, icon]) => `
+          <button class="nav-btn ${route === activeRoute ? 'active' : ''}" data-route="${route}">
+            <span class="nav-icon">${icon}</span>
+            <span>${label}</span>
+          </button>
+        `).join('')}
+      </div>`;
+    document.getElementById('sideNavContainer').innerHTML = navHtml;
+    document.querySelectorAll('#sideNavContainer .nav-btn').forEach(b => b.addEventListener('click', () => go(b.dataset.route)));
+
+    render();
+  }
+
+  function connectSSE() {
+    if (sseSource) sseSource.close();
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    if (isServerless) {
+      pollTimer = setInterval(() => { if (currentUser) loadBootstrap().catch(() => {}); }, 15000);
+      return;
+    }
+    sseSource = new EventSource('/api/stream');
+    sseSource.addEventListener('new_event', e => {
+      const data = JSON.parse(e.data);
+      events.unshift(data);
+      notifications.unshift({
+        event_id: data.id, patient_id: data.patient_id, title: 'Possible tremor event recorded',
+        body: `Measured frequency: ${data.freq} Hz · ${data.duration}s · Batt ${data.battery_pct ?? 73}%`,
+        date: data.date, time: data.time, freq: data.freq, duration: data.duration,
+        device_id: data.device_id, notif_type: 'tremor_event', battery_pct: data.battery_pct,
+        read: 0, acknowledged: 0
+      });
+      if (data.battery_pct != null) {
+        deviceStatus[data.device_id] = Object.assign(deviceStatus[data.device_id] || {}, { battery_pct: data.battery_pct });
+      }
+      showToast(`⚡ Tremor event recorded: ${data.freq} Hz (${data.duration}s)`);
+      render();
+    });
+
+    sseSource.addEventListener('battery_alert', e => {
+      const data = JSON.parse(e.data);
+      if (data.battery_pct != null) {
+        deviceStatus[data.device_id] = Object.assign(deviceStatus[data.device_id] || {}, { battery_pct: data.battery_pct });
+      }
+      showToast(`🪫 ${data.message}`);
+      render();
+    });
+
+    sseSource.addEventListener('ack_event', e => {
+      const { event_id } = JSON.parse(e.data);
+      const ev = events.find(x => x.id === event_id);
+      if (ev) ev.ack = 1;
+      const no = notifications.find(x => x.event_id === event_id);
+      if (no) { no.read = 1; no.acknowledged = 1; }
+      render();
+    });
+  }
+
+  // ===== AUTH LOGIC =====
+  async function loginWith(email, password) {
+    const err = document.getElementById('loginErr');
+    err.style.display = 'none';
+    try {
+      await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
+      await loadBootstrap();
+      connectSSE();
+      showMode('app');
+      go('overview');
+      showToast(`Signed in as ${currentUser.name}`);
+    } catch (e) {
+      err.textContent = e.message;
+      err.style.display = 'block';
+    }
+  }
+
+  async function registerAccount(name, email, password, role) {
+    const err = document.getElementById('regErr');
+    err.style.display = 'none';
+    try {
+      await api('/api/auth/register', { method: 'POST', body: JSON.stringify({ name, email, password, role }) });
+      await loadBootstrap();
+      connectSSE();
+      showMode('app');
+      go('overview');
+      showToast(`Account created! Welcome, ${currentUser.name}`);
+    } catch (e) {
+      err.textContent = e.message;
+      err.style.display = 'block';
+    }
+  }
+
+  async function logout() {
+    await api('/api/auth/logout', { method: 'POST' });
+    currentUser = null;
+    if (sseSource) sseSource.close();
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    history.replaceState(null, '', '/');
+    showMode('public');
+    showToast('Signed out.');
+  }
+
+  // ===== ADMIN PASSCODE GATE =====
+  async function tryAdminUnlock() {
+    const pass = document.getElementById('adminPassInput').value.trim();
+    const err = document.getElementById('adminErr');
+    err.style.display = 'none';
+    try {
+      const res = await api('/api/admin/unlock', { method: 'POST', body: JSON.stringify({ passcode: pass }) });
+      document.getElementById('adminLocked').classList.add('hidden');
+      document.getElementById('adminUnlocked').classList.remove('hidden');
+
+      // Populate demo credentials
+      const cards = document.getElementById('adminCredCards');
+      if (res.accounts) {
+        cards.innerHTML = res.accounts.map(acc => `
+          <div class="cred-card">
+            <span>${acc.role} Account</span>
+            <strong>${acc.email}</strong>
+            <small>Password: <span style="color:var(--cyan)">${acc.password}</span></small>
+            <button class="button small" style="margin-top:10px" data-quick-login="${acc.email}">Sign In As ${acc.role.toUpperCase()} →</button>
+          </div>
+        `).join('');
+        cards.querySelectorAll('[data-quick-login]').forEach(b => {
+          b.onclick = () => loginWith(b.dataset.quickLogin, 'demo1234');
+        });
+      }
+      if (res.device_key) {
+        document.getElementById('adminDevKeyBadge').textContent = res.device_key;
+      }
+      showToast('Admin controls unlocked.');
+    } catch (e) {
+      err.style.display = 'block';
+      document.getElementById('adminPassInput').value = '';
+    }
+  }
+
+  // ===== EVENT ATTACHMENTS =====
+  // Navigation & buttons
+  document.getElementById('navSignInBtn').onclick = () => {
+    showMode('auth');
+    document.getElementById('tabSignIn').click();
+  };
+  document.getElementById('navRegisterBtn').onclick = () => {
+    showMode('auth');
+    document.getElementById('tabRegister').click();
+  };
+  document.getElementById('heroSignInBtn').onclick = () => {
+    showMode('auth');
+    document.getElementById('tabSignIn').click();
+  };
+  document.getElementById('heroRegisterBtn').onclick = () => {
+    showMode('auth');
+    document.getElementById('tabRegister').click();
+  };
+  document.getElementById('authBackBtn').onclick = () => showMode('public');
+  document.getElementById('adminBackBtn1').onclick = () => showMode('public');
+  document.getElementById('adminBackBtn2').onclick = () => showMode('public');
+
+  // Role portal buttons on landing
+  document.querySelectorAll('[data-role-select]').forEach(b => {
+    b.onclick = () => {
+      const role = b.dataset.roleSelect;
+      showMode('auth');
+      document.getElementById('tabSignIn').click();
+      document.getElementById('loginEmail').value = `${role}@neuro-stabilizer.local`;
+      document.getElementById('loginPass').value = 'demo1234';
+    };
+  });
+
+  // Auth Tabs
+  document.getElementById('tabSignIn').onclick = () => {
+    document.getElementById('tabSignIn').classList.add('active');
+    document.getElementById('tabRegister').classList.remove('active');
+    document.getElementById('signInForm').classList.remove('hidden');
+    document.getElementById('registerForm').classList.add('hidden');
+  };
+  document.getElementById('tabRegister').onclick = () => {
+    document.getElementById('tabRegister').classList.add('active');
+    document.getElementById('tabSignIn').classList.remove('active');
+    document.getElementById('registerForm').classList.remove('hidden');
+    document.getElementById('signInForm').classList.add('hidden');
+  };
+
+  // Auth Form submits
+  document.getElementById('signInForm').onsubmit = e => {
+    e.preventDefault();
+    loginWith(document.getElementById('loginEmail').value, document.getElementById('loginPass').value);
+  };
+  document.getElementById('registerForm').onsubmit = e => {
+    e.preventDefault();
+    registerAccount(
+      document.getElementById('regName').value,
+      document.getElementById('regEmail').value,
+      document.getElementById('regPass').value,
+      document.getElementById('regRole').value
+    );
+  };
+
+  // Admin buttons
+  document.getElementById('adminUnlockBtn').onclick = tryAdminUnlock;
+  document.getElementById('adminPassInput').onkeydown = e => { if (e.key === 'Enter') tryAdminUnlock(); };
+  document.getElementById('adminPushEventBtn').onclick = () => {
+    const freq = parseFloat(document.getElementById('simFreq').value) || 5.4;
+    const dur = parseInt(document.getElementById('simDur').value) || 18;
+    const batt = parseInt(document.getElementById('simBatt').value) || 18;
+    api('/api/device-events', {
+      method: 'POST',
+      headers: { 'X-Device-Key': document.getElementById('adminDevKeyBadge').textContent },
+      body: JSON.stringify({
+        device_id: 'NS_DEVICE_001',
+        frequency_hz: freq,
+        duration_seconds: dur,
+        intensity_estimate: 0.72,
+        sensor_quality: 'good',
+        battery_pct: batt,
+        is_simulated: true
+      })
+    }).then(() => showToast(`Test event transmitted (Freq ${freq}Hz · Batt ${batt}%)`));
+  };
+  document.getElementById('adminSimLowBattBtn').onclick = () => {
+    document.getElementById('simBatt').value = 15;
+    document.getElementById('adminPushEventBtn').click();
+  };
+  document.getElementById('adminSimNormBattBtn').onclick = () => {
+    document.getElementById('simBatt').value = 82;
+    document.getElementById('adminPushEventBtn').click();
+  };
+
+  // ===== QR CODE MODAL =====
+  async function openQrModal() {
+    let info = { public_url: location.origin + '/', lan_url: location.origin + '/', localhost_url: 'http://localhost:8080/', serverless: false };
+    try { info = await api('/api/network-info'); } catch {}
+    const defaultUrl = info.public_url || (location.origin + '/');
+    const isPublic = !/^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.|10\.)/i.test(defaultUrl);
+    showModal('Scan to Open Neuro-Stabilizer', `
+      <div style="text-align:center">
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px">
+          <button class="button small" id="qrUseDefault">${isPublic ? '🌐 Live Public URL' : 'Wi-Fi / Phone URL'}</button>
+          <button class="button secondary small" id="qrUseOrigin">Current Site URL</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:16px">
+          <input class="input" id="qrUrlInput" value="${esc(defaultUrl)}" placeholder="https://your-app.vercel.app/" style="flex:1;font-family:var(--mono);font-size:12.5px">
+          <button class="button secondary small" id="qrApplyBtn">Update</button>
+        </div>
+        <div style="display:inline-block;padding:14px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.5);margin-bottom:14px">
+          <img id="qrPreviewImg" src="/api/qr.svg?url=${encodeURIComponent(defaultUrl)}" alt="Website QR Code" style="width:230px;height:230px;display:block">
+        </div>
+        <p id="qrUrlCaption" class="mono" style="font-size:12px;color:var(--cyan);margin:0 0 8px">${esc(defaultUrl)}</p>
+        <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 18px;line-height:1.55">
+          ${isPublic
+            ? 'Hosted on Vercel — this QR code <strong>works everywhere, every time</strong> from any phone or browser.'
+            : 'Once deployed to Vercel, open <strong>/qr</strong> on your Vercel link (or paste your Vercel URL above) for a permanent QR code that works everywhere.'}
+        </p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <a class="button small" id="qrDownloadPng" href="/api/qr.png?card=1&download=1&url=${encodeURIComponent(defaultUrl)}" download="neuro-stabilizer-qr.png">Download Poster PNG</a>
+          <a class="button secondary small" id="qrDownloadSvg" href="/api/qr.svg?download=1&url=${encodeURIComponent(defaultUrl)}" download="neuro-stabilizer-qr.svg">Download SVG</a>
+        </div>
+      </div>`);
+
+    const updateQr = (url) => {
+      const clean = url.trim() || defaultUrl;
+      document.getElementById('qrUrlInput').value = clean;
+      document.getElementById('qrUrlCaption').textContent = clean;
+      document.getElementById('qrPreviewImg').src = `/api/qr.svg?url=${encodeURIComponent(clean)}`;
+      document.getElementById('qrDownloadPng').href = `/api/qr.png?card=1&download=1&url=${encodeURIComponent(clean)}`;
+      document.getElementById('qrDownloadSvg').href = `/api/qr.svg?download=1&url=${encodeURIComponent(clean)}`;
+    };
+    document.getElementById('qrUseDefault').onclick = () => updateQr(defaultUrl);
+    document.getElementById('qrUseOrigin').onclick = () => updateQr(location.origin + '/');
+    document.getElementById('qrApplyBtn').onclick = () => updateQr(document.getElementById('qrUrlInput').value);
+  }
+
+  // Topbar & QR actions
+  document.getElementById('navQrBtn').onclick = openQrModal;
+  document.getElementById('topQrBtn').onclick = openQrModal;
+  document.getElementById('simEventBtn').onclick = () => sendTestEvent();
+  document.getElementById('notifBell').onclick = () => go('notifications');
+  document.getElementById('logoutBtn').onclick = logout;
+  document.getElementById('modalClose').onclick = () => document.getElementById('modalBackdrop').classList.remove('open');
+  document.getElementById('modalBackdrop').onclick = e => {
+    if (e.target.id === 'modalBackdrop') document.getElementById('modalBackdrop').classList.remove('open');
+  };
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('pubNav');
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 30);
+  }, { passive: true });
+
+  // Initial Boot
+  (async () => {
+    const p = location.pathname;
+    if (p === '/admin' || location.hash === '#admin') {
+      showMode('admin');
+      return;
+    }
+    if (p === '/register' || location.hash === '#register') {
+      showMode('auth');
+      document.getElementById('tabRegister').click();
+      return;
+    }
+    if (p === '/qr' || location.hash === '#qr') {
+      showMode('public');
+      openQrModal();
+      return;
+    }
+    if (p === '/signin' || location.hash === '#signin') {
+      showMode('auth');
+      document.getElementById('tabSignIn').click();
+      return;
+    }
+
+    try {
+      await loadBootstrap();
+      connectSSE();
+      const h = location.hash.slice(1);
+      if (h === 'landing') showMode('public');
+      else {
+        showMode('app');
+        go(h && PERMITTED_ROUTES[currentUser.role]?.includes(h) ? h : 'overview');
+      }
+    } catch {
+      showMode('public');
+    }
+  })();
+})();
+</script>
+</body>
+</html>
