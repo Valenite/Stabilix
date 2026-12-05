@@ -26,6 +26,7 @@ DB_PATH = os.path.join(tempfile.gettempdir(), "neuro_stabilizer.db") if IS_VERCE
 LOG_PATH = os.path.join(tempfile.gettempdir(), "server.log") if IS_VERCEL else os.path.join(BASE_DIR, "server.log")
 DEVICE_API_KEY = os.environ.get("NS_DEVICE_API_KEY", "ns_dev_demo_key_2026")
 ADMIN_PASSCODE = os.environ.get("NS_ADMIN_PASS", "NS-ADMIN-2026")
+CANONICAL_URL = os.environ.get("NS_CANONICAL_URL", "https://stabilix.vercel.app/")
 SESSION_SECRET = os.environ.get("NS_SESSION_SECRET", "ns_stateless_hmac_key_2026_v1").encode("utf-8")
 _DB_READY = False
 _DB_INIT_LOCK = threading.Lock()
@@ -408,13 +409,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         return path, qs
 
     def _public_origin(self):
-        host = (self.headers.get("X-Forwarded-Host") or self.headers.get("Host") or "").split(",")[0].strip()
-        proto = (self.headers.get("X-Forwarded-Proto") or ("https" if IS_VERCEL else "http")).split(",")[0].strip()
-        hostname = host.split(":")[0].lower()
-        is_local = hostname in ("", "localhost", "127.0.0.1", "0.0.0.0") or hostname.startswith("192.168.") or hostname.startswith("10.")
-        if host and not is_local:
-            return f"{proto}://{host}/"
-        return f"http://{get_lan_ip()}:{PORT}/"
+        return CANONICAL_URL
 
     def _audit(self, actor: str, action: str):
         ts = datetime.now().strftime("%d %b %Y · %H:%M")
@@ -821,12 +816,11 @@ class ReuseThreadingHTTPServer(http.server.ThreadingHTTPServer):
 
 
 def generate_static_qr():
-    lan_ip = get_lan_ip()
-    url = f"http://{lan_ip}:{PORT}/"
+    url = CANONICAL_URL
     try:
-        with open(os.path.join(BASE_DIR, "neuro-stabilizer-qr.png"), "wb") as f:
+        with open(os.path.join(BASE_DIR, "stabilix-qr.png"), "wb") as f:
             f.write(qr_gen.qr_png_bytes(url, card=True, subtitle=url))
-        with open(os.path.join(BASE_DIR, "neuro-stabilizer-qr.svg"), "w", encoding="utf-8") as f:
+        with open(os.path.join(BASE_DIR, "stabilix-qr.svg"), "w", encoding="utf-8") as f:
             f.write(qr_gen.qr_svg(url))
     except Exception:
         pass

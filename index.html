@@ -2818,46 +2818,29 @@ h1, h2, h3, h4 { font-family: var(--head); margin: 0; color: #ffffff; letter-spa
 
   // ===== QR CODE MODAL =====
   async function openQrModal() {
-    let info = { public_url: location.origin + '/', lan_url: location.origin + '/', localhost_url: 'http://localhost:8080/', serverless: false };
+    const CANONICAL_URL = 'https://stabilix.vercel.app/';
+    let info = { public_url: CANONICAL_URL };
     try { info = await api('/api/network-info'); } catch {}
-    const defaultUrl = info.public_url || (location.origin + '/');
-    const isPublic = !/^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.|10\.)/i.test(defaultUrl);
+    const defaultUrl = info.public_url || CANONICAL_URL;
     showModal('Scan to Open Neuro-Stabilizer', `
       <div style="text-align:center">
-        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px">
-          <button class="button small" id="qrUseDefault">${isPublic ? '🌐 Live Public URL' : 'Wi-Fi / Phone URL'}</button>
-          <button class="button secondary small" id="qrUseOrigin">Current Site URL</button>
+        <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);color:#34d399;font:600 11px var(--mono);margin-bottom:16px">
+          ● PERMANENT QR · SAME EVERY TIME
         </div>
-        <div style="display:flex;gap:8px;margin-bottom:16px">
-          <input class="input" id="qrUrlInput" value="${esc(defaultUrl)}" placeholder="https://your-app.vercel.app/" style="flex:1;font-family:var(--mono);font-size:12.5px">
-          <button class="button secondary small" id="qrApplyBtn">Update</button>
+        <div style="display:block;margin-bottom:14px">
+          <div style="display:inline-block;padding:14px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.5)">
+            <img id="qrPreviewImg" src="/api/qr.svg?url=${encodeURIComponent(defaultUrl)}" alt="Stabilix QR Code" style="width:230px;height:230px;display:block">
+          </div>
         </div>
-        <div style="display:inline-block;padding:14px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.5);margin-bottom:14px">
-          <img id="qrPreviewImg" src="/api/qr.svg?url=${encodeURIComponent(defaultUrl)}" alt="Website QR Code" style="width:230px;height:230px;display:block">
-        </div>
-        <p id="qrUrlCaption" class="mono" style="font-size:12px;color:var(--cyan);margin:0 0 8px">${esc(defaultUrl)}</p>
+        <p id="qrUrlCaption" class="mono" style="font-size:13px;color:var(--cyan);margin:0 0 8px">${esc(defaultUrl)}</p>
         <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 18px;line-height:1.55">
-          ${isPublic
-            ? 'Hosted on Vercel — this QR code <strong>works everywhere, every time</strong> from any phone or browser.'
-            : 'Once deployed to Vercel, open <strong>/qr</strong> on your Vercel link (or paste your Vercel URL above) for a permanent QR code that works everywhere.'}
+          This QR code is locked to your live Vercel site and <strong>works everywhere, every time</strong> from any phone camera.
         </p>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-          <a class="button small" id="qrDownloadPng" href="/api/qr.png?card=1&download=1&url=${encodeURIComponent(defaultUrl)}" download="neuro-stabilizer-qr.png">Download Poster PNG</a>
-          <a class="button secondary small" id="qrDownloadSvg" href="/api/qr.svg?download=1&url=${encodeURIComponent(defaultUrl)}" download="neuro-stabilizer-qr.svg">Download SVG</a>
+          <a class="button small" id="qrDownloadPng" href="/api/qr.png?card=1&download=1&url=${encodeURIComponent(defaultUrl)}" download="stabilix-qr.png">Download Poster PNG</a>
+          <a class="button secondary small" id="qrDownloadSvg" href="/api/qr.svg?download=1&url=${encodeURIComponent(defaultUrl)}" download="stabilix-qr.svg">Download SVG</a>
         </div>
       </div>`);
-
-    const updateQr = (url) => {
-      const clean = url.trim() || defaultUrl;
-      document.getElementById('qrUrlInput').value = clean;
-      document.getElementById('qrUrlCaption').textContent = clean;
-      document.getElementById('qrPreviewImg').src = `/api/qr.svg?url=${encodeURIComponent(clean)}`;
-      document.getElementById('qrDownloadPng').href = `/api/qr.png?card=1&download=1&url=${encodeURIComponent(clean)}`;
-      document.getElementById('qrDownloadSvg').href = `/api/qr.svg?download=1&url=${encodeURIComponent(clean)}`;
-    };
-    document.getElementById('qrUseDefault').onclick = () => updateQr(defaultUrl);
-    document.getElementById('qrUseOrigin').onclick = () => updateQr(location.origin + '/');
-    document.getElementById('qrApplyBtn').onclick = () => updateQr(document.getElementById('qrUrlInput').value);
   }
 
   // Topbar & QR actions
